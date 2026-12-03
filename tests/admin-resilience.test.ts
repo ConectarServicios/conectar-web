@@ -10,8 +10,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createClient } from "@supabase/supabase-js";
 import { createServerTransport } from "../src/lib/supabase/server-transport.ts";
 import { SupabaseOperationError, administrativeRead, operationErrorState, operationErrorCode, operationNoticeMessage } from "../src/lib/supabase/operation-error.ts";
-import { invalidateAfterConfirmedMutation, invalidatePublicContent, publicCache, PUBLIC_CACHE_POLICY, type PublicCacheDomain } from "../src/lib/supabase/public-cache.ts";
-import { successful } from "../src/lib/supabase/public-cache-validation.ts";
+import { invalidateAfterConfirmedMutation, invalidatePublicContent, createPublicCache, PUBLIC_CACHE_POLICY, type PublicCacheDomain } from "../src/lib/supabase/public-cache.ts";
+
 
 const require = createRequire(import.meta.url);
 const budgets = { publicRead: 60, auth: 100, adminRead: 140, write: 80, upload: 100, invitation: 120 };
@@ -54,27 +54,19 @@ function deferred<T>() {
 const settleBatch = () => new Promise<void>(resolve => setImmediate(resolve));
 type BatchResult = { error: null | { code: string } };
 type BatchRow = Record<string, unknown>;
-type BatchRead = { data: BatchRow[]; error: null };
 
 // Real public loaders + real cache + real actions. Only the database boundary is
 // controlled. Each mutation and read can settle independently, in either order.
 function batchFixture(domain: "settings" | "mesh") {
-  invalidatePublicContent(domain);
+  const cache = createPublicCache({ report() {} });
   let database: BatchRow[] = domain === "settings"
     ? [{ key: "internet_installation_price", value: 100 }, { key: "internet_installation_installment_count", value: 2 }, { key: "internet_installation_installment_price", value: 50 }]
     : [{ id: "rental", mode: "rental", equipment_count: 1, price: 100 }, { id: "purchase", mode: "purchase", equipment_count: 1, price: 50 }];
-  const reads: { pending: ReturnType<typeof deferred<BatchRead>>; snapshot: BatchRow[] }[] = [];
+  const reads: { pending: ReturnType<typeof deferred<{data:unknown}>>; snapshot: BatchRow[] }[] = [];
   const writes: { pending: ReturnType<typeof deferred<BatchResult>>; apply: () => void }[] = [];
-  const invalidated: PublicCacheDomain[] = [];
-  const publicClient = { from() {
-    const pending = deferred<BatchRead>();
-    reads.push({ pending, snapshot: structuredClone(database) });
-    const query = {
-      select() { return query; }, in() { return query; }, eq() { return query; }, order() { return query; },
-      then: pending.promise.then.bind(pending.promise),
-    };
-    return query;
-  } };
+  cache.register({ key: domain, domain, policy: PUBLIC_CACHE_POLICY.live, valid: Array.isArray, load: () => {
+    const pending = deferred<{data:unknown}>(); reads.push({ pending, snapshot: structuredClone(database) }); return pending.promise;
+  } });
   const admin = {
     auth: { getUser: async () => ({ data: { user: { id: "fixture" } }, error: null }) },
     from(table: string) {
@@ -83,146 +75,65 @@ function batchFixture(domain: "settings" | "mesh") {
       return {
         upsert(rows: BatchRow[]) {
           const pending = deferred<BatchResult>();
-          writes.push({ pending, apply() {
-            for (const row of rows) {
-              database = database.filter(old => domain === "settings" ? old.key !== row.key : old.mode !== row.mode || old.equipment_count !== row.equipment_count);
-              database.push({ ...row });
-            }
-          } });
+          writes.push({ pending, apply() { for (const row of rows) { database = database.filter(old => domain === "settings" ? old.key !== row.key : old.mode !== row.mode || old.equipment_count !== row.equipment_count); database.push({ ...row }); } } });
           return pending.promise;
         },
         delete() {
-          const pending = deferred<BatchResult>();
-          const filters: Record<string, unknown> = {};
-          writes.push({ pending, apply() {
-            database = database.filter(row => !Object.entries(filters).every(([key, value]) => Array.isArray(value) ? value.includes(row[key]) : row[key] === value));
-          } });
-          const query = {
-            in(key: string, value: unknown[]) { filters[key] = value; return query; },
-            eq(key: string, value: unknown) { filters[key] = value; return query; },
-            then: pending.promise.then.bind(pending.promise),
-          };
+          const pending = deferred<BatchResult>(); const filters: Record<string, unknown> = {};
+          writes.push({ pending, apply() { database = database.filter(row => !Object.entries(filters).every(([key,value]) => Array.isArray(value) ? value.includes(row[key]) : row[key] === value)); } });
+          const query = { in(key:string,value:unknown[]){filters[key]=value;return query;}, eq(key:string,value:unknown){filters[key]=value;return query;}, then:pending.promise.then.bind(pending.promise) };
           return query;
         },
       };
     },
   };
-  const cacheDependency = {
-    publicCache, PUBLIC_CACHE_POLICY,
-    async invalidateAfterConfirmedMutation(group: PublicCacheDomain, mutation: PromiseLike<BatchResult>) {
-      const result = await invalidateAfterConfirmedMutation(group, mutation);
-      if (result.error === null) invalidated.push(group);
-      return result;
+  const settings = load("src/lib/supabase/site-settings.ts", { react:{cache:<T>(fn:T)=>fn}, "@/lib/supabase/server":{createClient:async()=>admin} });
+  const actions = load("src/app/admin/"+domain+"/actions.ts", {
+    "@/lib/supabase/public-cache": {
+      async invalidateAfterConfirmedMutation(group:PublicCacheDomain,mutation:PromiseLike<BatchResult>) {
+        const finish=await cache.beginMutation(group);try{return await mutation;}finally{await finish();}
+      },
     },
-  };
-  const publicRead = load("src/lib/supabase/public-read.ts", { "./public-cache.ts": { publicCache } });
-  const dependencies = {
-    "@/lib/supabase/public-cache": cacheDependency,
-    "@/lib/supabase/public-read": publicRead,
-    "@/lib/supabase/public-cache-validation": { successful },
-    "@/lib/supabase/public": { createPublicClient: async () => publicClient },
-    "@/lib/supabase/server": { createClient: async () => admin },
-    "react": { cache: <T>(fn: T) => fn },
-    "next/cache": { revalidatePath() {} },
-  };
-  const settings = domain === "settings" ? load("src/lib/supabase/site-settings.ts", dependencies) : null;
-  const mesh = domain === "mesh" ? load("src/lib/supabase/mesh-pricing.ts", dependencies) : null;
-  const actions = load(`src/app/admin/${domain}/actions.ts`, {
-    ...dependencies,
-    "@/lib/supabase/site-settings": settings,
-    "@/lib/validations/site-settings": { parseInternetSettings: () => ({ values: { internetInstallationPrice: 200, internetInstallationInstallmentCount: null, internetInstallationInstallmentPrice: null }, fieldErrors: {} }) },
+    "@/lib/supabase/server":{createClient:async()=>admin},
+    "@/lib/supabase/site-settings":settings,
+    "@/lib/validations/site-settings":{parseInternetSettings:()=>({values:{internetInstallationPrice:200,internetInstallationInstallmentCount:null,internetInstallationInstallmentPrice:null},fieldErrors:{}})},
+    "next/cache":{revalidatePath(){}},
   });
-  const form = new FormData();
-  // Four configured rentals and one cleared purchase make exactly two Mesh writes.
-  if (domain === "mesh") for (let count = 1; count <= 4; count++) form.set(`rental_${count}`, "200");
-  const action = () => (actions[domain === "settings" ? "saveInternetSettings" : "saveMeshPricing"] as Action)({}, form);
-  const read = () => ((settings ?? mesh)![domain === "settings" ? "getPublicInstallationConfiguration" : "getPublicMeshPricing"] as () => Promise<unknown>)();
-  const finishRead = (index: number) => reads[index].pending.resolve({ data: reads[index].snapshot, error: null });
-  const confirm = (index: number) => { writes[index].apply(); writes[index].pending.resolve({ error: null }); };
-  const fail = (index: number, uncertain: boolean) => {
-    if (uncertain) writes[index].pending.reject(new SupabaseOperationError("APP_WRITE_UNCERTAIN", true));
-    else writes[index].pending.resolve({ error: { code: "42501" } });
+  const form=new FormData();if(domain==="mesh")for(let count=1;count<=4;count++)form.set("rental_"+count,"200");
+  return {
+    cache, reads,writes,
+    action:()=> (actions[domain==="settings"?"saveInternetSettings":"saveMeshPricing"] as Action)({},form),
+    read:()=>cache.read<BatchRow[]>(domain,[]),
+    finishRead:(index:number)=>reads[index].pending.resolve({data:reads[index].snapshot}),
+    confirm:(index:number)=>{writes[index].apply();writes[index].pending.resolve({error:null});},
+    fail:(index:number,uncertain:boolean)=>{if(uncertain)writes[index].pending.reject(new SupabaseOperationError("APP_WRITE_UNCERTAIN",true));else writes[index].pending.resolve({error:{code:"42501"}});},
   };
-  return { action, read, finishRead, confirm, fail, reads, writes, invalidated };
 }
-
-for (const domain of ["settings", "mesh"] as const) {
-  for (const confirmedIndex of [0, 1]) for (const uncertain of [false, true]) for (const confirmsFirst of [true, false]) {
-    test(`${domain}: write ${confirmedIndex + 1} confirms ${confirmsFirst ? "before" : "after"} ${uncertain ? "uncertain" : "rejected"} peer; old public reads are fenced`, async () => {
-      const fixture = batchFixture(domain);
-      const earlier = fixture.read();
-      await settleBatch();
-      assert.equal(fixture.reads.length, 1);
-      const action = fixture.action();
-      await settleBatch();
-      assert.equal(fixture.writes.length, 2);
-      if (!confirmsFirst) fixture.fail(1 - confirmedIndex, uncertain);
-      await settleBatch();
-      fixture.confirm(confirmedIndex);
-      await settleBatch();
-      assert.deepEqual(fixture.invalidated, [domain], "confirmation must invalidate before waiting for its peer");
-      const later = fixture.read();
-      await settleBatch();
-      assert.equal(fixture.reads.length, 2, "a new visit must not share the old generation");
-      fixture.finishRead(1);
-      const current = await later;
-      if (confirmsFirst) fixture.fail(1 - confirmedIndex, uncertain);
-      const state = await action;
-      assert.notEqual(state.success, true);
-      if (uncertain) assert.match(state.message ?? "", /No pudimos confirmar/);
-      fixture.finishRead(0);
-      const old = await earlier;
-      if (domain === "settings") {
-        assert.equal((old as { price: unknown }).price, null);
-        assert.equal((current as { price: unknown; installmentPrice: unknown })[confirmedIndex === 0 ? "price" : "installmentPrice"], confirmedIndex === 0 ? 200 : null);
-      } else {
-        assert.equal((old as unknown[]).length, 0);
-        const rows = current as { mode: string; price: number }[];
-        if (confirmedIndex === 0) assert.equal(rows.find(row => row.mode === "rental")?.price, 200);
-        else assert.equal(rows.some(row => row.mode === "purchase"), false);
-      }
-      const newest = fixture.read();
-      await settleBatch(); fixture.finishRead(2);
-      assert.deepEqual(await newest, current, "a late old reply must not reintroduce the old price");
-      assert.equal(fixture.writes.length, 2, "no retries or compensating mutations");
-      assert.deepEqual(fixture.invalidated, [domain], "failed/uncertain peers do not invalidate");
-    });
-  }
-  test(`${domain}: no confirmed writes means no invalidation, replay or fabricated success`, async () => {
-    const fixture = batchFixture(domain);
-    const earlier = fixture.read(); await settleBatch();
-    const action = fixture.action(); await settleBatch();
-    fixture.fail(0, true); fixture.fail(1, true);
-    assert.notEqual((await action).success, true);
-    const later = fixture.read(); await settleBatch();
-    assert.equal(fixture.reads.length, 1, "without confirmation the generation must remain unchanged");
-    fixture.finishRead(0);
-    assert.deepEqual(await later, await earlier);
-    assert.deepEqual(fixture.invalidated, []);
-    assert.equal(fixture.writes.length, 2);
+for(const domain of ["settings","mesh"] as const){
+ for(const confirmedIndex of [0,1])for(const uncertain of [false,true])for(const confirmsFirst of [true,false]){
+  test(domain+": partial confirmation "+confirmedIndex+"; uncertain "+uncertain+"; confirms first "+confirmsFirst,async()=>{
+   const f=batchFixture(domain);const old=f.cache.synchronize(domain);await settleBatch();
+   const action=f.action();await settleBatch();assert.equal(f.writes.length,2);assert.equal(f.read().unavailable,true);
+   if(!confirmsFirst)f.fail(1-confirmedIndex,uncertain);
+   f.confirm(confirmedIndex);await settleBatch();assert.equal(f.read().unavailable,true,"never deliver old prices after partial confirmation");
+   if(confirmsFirst)f.fail(1-confirmedIndex,uncertain);
+   const state=await action;assert.notEqual(state.success,true);if(uncertain)assert.match(state.message??"",/No pudimos confirmar/);
+   f.finishRead(0);await old;assert.equal(f.read().unavailable,true,"late previous-generation data stays fenced");
+   const fresh=f.cache.synchronize(domain);await settleBatch();f.finishRead(1);await fresh;
+   if(domain==="settings")assert.equal(f.read().data.find(row=>row.key==="internet_installation_price")?.value,confirmedIndex===0?200:100);
+   else if(confirmedIndex===0)assert.equal(f.read().data.find(row=>row.mode==="rental")?.price,200);else assert.equal(f.read().data.some(row=>row.mode==="purchase"),false);
+   assert.equal(f.writes.length,2,"no automatic retries or compensating writes");f.cache.stop();
   });
-  test(`${domain}: each confirmed write fences its own older readers when the whole batch succeeds`, async () => {
-    const fixture = batchFixture(domain);
-    const first = fixture.read(); await settleBatch();
-    const action = fixture.action(); await settleBatch();
-    fixture.confirm(0); await settleBatch();
-    const between = fixture.read(); await settleBatch();
-    assert.equal(fixture.reads.length, 2);
-    fixture.confirm(1); await settleBatch();
-    assert.equal((await action).success, true);
-    assert.deepEqual(fixture.invalidated, [domain, domain]);
-    const after = fixture.read(); await settleBatch();
-    assert.equal(fixture.reads.length, 3);
-    fixture.finishRead(2); await after;
-    fixture.finishRead(1); fixture.finishRead(0);
-    for (const old of await Promise.all([first, between])) {
-      if (domain === "settings") assert.equal((old as { price: unknown }).price, null);
-      else assert.equal((old as unknown[]).length, 0);
-    }
-    assert.equal(fixture.writes.length, 2);
-  });
+ }
+ for(const uncertain of [false,true])test(domain+": "+(uncertain?"uncertain":"all confirmed")+" batch never resurrects pre-mutation data",async()=>{
+  const f=batchFixture(domain);const old=f.cache.synchronize(domain);await settleBatch();
+  const action=f.action();await settleBatch();
+  if(uncertain){f.fail(0,true);f.fail(1,true);}else{f.confirm(0);f.confirm(1);}
+  const result=await action;assert.equal(result.success===true,!uncertain);
+  f.finishRead(0);await old;assert.equal(f.read().unavailable,true);
+  const fresh=f.cache.synchronize(domain);await settleBatch();f.finishRead(1);await fresh;assert.equal(f.read().unavailable,false);f.cache.stop();
+ });
 }
-
 function fixtureClient(mode: "lost" | "timeout" | "success" | "rejected" | "upload-lost" | "read-lost" | "cleanup-lost") {
   const calls: { method: string; path: string }[] = [];
   const transport = createServerTransport({ budgets, diagnostic() {}, fetchImpl: async (input, init) => {
@@ -416,33 +327,19 @@ for (const [folder, fn, parse, validate, field, bucket] of [
   ["news", "saveNews", "parseNewsForm", "validateNewsImage", "cover_image", "NEWS_BUCKET"],
   ["events", "saveEvent", "parseEventForm", "validateEventImage", "image", "EVENTS_BUCKET"],
   ["promotions", "savePromotion", "parsePromotionForm", "validatePromotionImage", "image", "PROMOTIONS_BUCKET"],
-]) {
-  for (const mode of ["success", "lost", "cleanup-lost"] as const) {
-    test(folder + ": " + mode + " invalidates only after a confirmed write, before optional cleanup", async () => {
-      const domain = folder as PublicCacheDomain;
-      invalidatePublicContent(domain);
-      const cached = { domain, key: "action-fixture", policy: PUBLIC_CACHE_POLICY.editorial, valid: (value: { unavailable: boolean }) => !value.unavailable };
-      const absent = { data: [], unavailable: true, allowStale: true };
-      const confirmed = { data: ["old"], unavailable: false };
-      await publicCache.read(cached, absent, async () => confirmed);
-      const { client } = fixtureClient(mode);
-      let invalidations = 0;
-      const action = load("src/app/admin/" + folder + "/actions.ts", {
-        "@/lib/supabase/public-cache": { invalidatePublicContent(value: PublicCacheDomain) { invalidations++; invalidatePublicContent(value); } },
-        "@/lib/supabase/server": { createClient: async () => client },
-        "next/cache": { revalidatePath() {} },
-        ["@/lib/supabase/" + folder]: { [bucket]: "fixture-images" },
-        ["@/lib/validations/" + folder]: { [parse]: () => ({ data: { title: "fixture", slug: "fixture", status: "published" }, errors: {} }), [validate]: () => null },
-      })[fn] as Action;
-      const form = new FormData();
-      if (mode === "cleanup-lost") {
-        form.set("id", "existing");
-        form.set(field, new File(["fixture"], "fixture.png", { type: "image/png" }));
-      }
-      try { await action({}, form); } catch (error) { assert.match(String(error), /REDIRECT:/); }
-      const result = await publicCache.read(cached, absent, async () => absent);
-      assert.equal(invalidations, mode === "lost" ? 0 : 1);
-      assert.deepEqual(result, mode === "lost" && domain !== "promotions" ? confirmed : absent);
-    });
-  }
+]) for (const mode of ["success", "lost", "cleanup-lost"] as const) {
+ test(folder+": "+mode+" explicit action invalidation precedes optional Storage cleanup",async()=>{
+  const domain=folder as PublicCacheDomain;const cache=createPublicCache({report(){}});let invalidations=0;
+  cache.register({key:"fixture",domain,policy:PUBLIC_CACHE_POLICY.live,valid:Array.isArray,load:async()=>({data:["old"]})});await cache.synchronize("fixture");
+  const {client}=fixtureClient(mode);
+  const action=load("src/app/admin/"+folder+"/actions.ts",{
+   "@/lib/supabase/public-cache":{async invalidatePublicContent(value:PublicCacheDomain){invalidations++;await cache.invalidate(value);}},
+   "@/lib/supabase/server":{createClient:async()=>client},"next/cache":{revalidatePath(){}},
+   ["@/lib/supabase/"+folder]:{[bucket]:"fixture-images"},
+   ["@/lib/validations/"+folder]:{[parse]:()=>({data:{title:"fixture",slug:"fixture",status:"published"},errors:{}}),[validate]:()=>null},
+  })[fn] as Action;
+  const form=new FormData();if(mode==="cleanup-lost"){form.set("id","existing");form.set(field,new File(["fixture"],"fixture.png",{type:"image/png"}));}
+  try{await action({},form);}catch(error){assert.match(String(error),/REDIRECT:/);}
+  assert.equal(invalidations,mode==="lost"?0:1);assert.equal(cache.read("fixture",[]).unavailable,mode!=="lost");
+ });
 }

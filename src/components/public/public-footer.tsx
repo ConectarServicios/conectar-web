@@ -1,11 +1,7 @@
 import Link from "next/link";
 import styles from "./public-footer.module.css";
 import { publicRead } from "@/lib/supabase/public-read";
-import { PUBLIC_CACHE_POLICY } from "@/lib/supabase/public-cache";
-import { validList, validSocial } from "@/lib/supabase/public-cache-validation";
-import { publicFailure, type PublicResult } from "@/lib/supabase/public-result";
 
-import { createPublicClient } from "@/lib/supabase/public";
 import { isSocialPlatform, type SocialLink, type SocialPlatform } from "@/types/social-links";
 import type { SiteConfiguration } from "@/types/site-settings";
 import { isExternalPublicUrl, normalizePublicNavigationUrl } from "@/lib/utils/public-navigation-url";
@@ -46,15 +42,9 @@ function SocialIcon({ platform }: Readonly<{ platform: SocialPlatform }>) {
 }
 
 async function getSocialLinks(): Promise<SocialLink[]> {
-  const result = await publicRead<PublicResult<SocialLink[]>>("getSocialLinks", { data: [], unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error, status } = await supabase.from("social_links").select("id, platform, url, active, display_order")
-      .eq("active", true).order("display_order", { ascending: true }).order("platform", { ascending: true });
-    if (error) return publicFailure([], status);
-    return { data: (data ?? []).filter((link): link is SocialLink =>
-      isSocialPlatform(link.platform) && isExternalPublicUrl(normalizePublicNavigationUrl(link.url))), unavailable: false };
-  }, { domain: "social", key: "links", policy: PUBLIC_CACHE_POLICY.information, valid: value => validList(value, validSocial) });
-  return result.data;
+  const result = await publicRead<SocialLink[]>("social", []);
+  return result.data.filter(link => link.active && isSocialPlatform(link.platform) && isExternalPublicUrl(normalizePublicNavigationUrl(link.url)))
+    .sort((a,b) => a.display_order-b.display_order || a.platform.localeCompare(b.platform));
 }
 
 type PublicFooterProps = Readonly<{

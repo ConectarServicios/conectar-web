@@ -42,7 +42,7 @@ export async function saveSocialLink(_previous: SocialLinkActionState, formData:
       console.error("Unable to persist social link", result.error);
       return { message: errorMessage(result.error?.code) };
     }
-    invalidatePublicContent("social");
+    await invalidatePublicContent("social");
     revalidatePath("/admin/social");
     revalidatePath("/", "layout");
     redirect(`/admin/social?success=${editing ? "updated" : "created"}`);
@@ -62,7 +62,7 @@ export async function toggleSocialLink(formData: FormData) {
       console.error("Unable to toggle social link", error);
       redirect(`/admin/social?error=${error?.code === "42501" || !data ? "permission" : "unexpected"}`);
     }
-    invalidatePublicContent("social");
+    await invalidatePublicContent("social");
     revalidatePath("/admin/social");
     revalidatePath("/", "layout");
     redirect(`/admin/social?success=${active ? "activated" : "deactivated"}`);
@@ -81,7 +81,7 @@ export async function deleteSocialLink(formData: FormData) {
       console.error("Unable to delete social link", error);
       redirect(`/admin/social?error=${error?.code === "42501" || !data ? "permission" : "unexpected"}`);
     }
-    invalidatePublicContent("social");
+    await invalidatePublicContent("social");
     revalidatePath("/admin/social");
     revalidatePath("/", "layout");
     redirect("/admin/social?success=deleted");

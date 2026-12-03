@@ -57,11 +57,12 @@ export function HeroSection({
   return (
     <>
       <section
+        data-corporate-part={isHome ? undefined : "hero"}
         className="relative isolate scroll-mt-20 overflow-hidden bg-brand-navy-deep text-white"
         id="inicio"
         aria-labelledby="public-hero-title"
       >
-        <div className="absolute inset-0 -z-10" aria-hidden="true">
+        <div data-corporate-part={isHome ? undefined : "decoration"} className="absolute inset-0 -z-10" aria-hidden="true">
           <div
             className={`absolute inset-0 ${
               isHome
@@ -76,6 +77,7 @@ export function HeroSection({
         </div>
 
         <div
+          data-corporate-part={isHome ? undefined : "container"}
           className={`public-container ${
             hasHomeAlert
               ? "pt-8 pb-10 sm:pt-10"
@@ -84,9 +86,10 @@ export function HeroSection({
         >
           {alert ? <ImportantNewsBanner item={alert} /> : null}
 
-          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+          <div data-corporate-part={isHome ? undefined : "layout"} className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
             <div className="min-w-0">
               <p
+                data-corporate-part={isHome ? undefined : "eyebrow"}
                 className={`mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border px-4 py-2 text-xs leading-5 font-bold sm:text-sm ${
                   isHome
                     ? "border-home-accent/30 bg-brand-navy-deep/70 text-[#F6AD70]"
@@ -112,12 +115,13 @@ export function HeroSection({
                 {current.title}
               </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              <p data-corporate-part={isHome ? undefined : "description"} className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
                 {current.description}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div data-corporate-part={isHome ? undefined : "actions"} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
+                  data-corporate-part={isHome ? undefined : "primary"}
                   className={`inline-flex min-h-14 items-center justify-center gap-2 rounded-xl px-8 text-base font-black transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
                     isHome
                       ? "home-gradient text-brand-navy shadow-[0_14px_30px_-16px_rgba(242,138,46,.9)] duration-150 hover:brightness-105 motion-safe:hover:-translate-y-px motion-reduce:transition-none"
@@ -129,6 +133,7 @@ export function HeroSection({
                 </a>
 
                 <a
+                  data-corporate-part={isHome ? undefined : "secondary"}
                   className={`inline-flex items-center justify-center border transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:self-center ${
                     isHome
                       ? "min-h-14 rounded-xl border-[#6E95BC]/60 bg-[linear-gradient(135deg,#315C88_0%,#183A62_100%)] px-8 text-base font-bold text-white duration-150 hover:border-[#6E95BC] hover:brightness-105 motion-safe:hover:-translate-y-px motion-reduce:transition-none"
@@ -142,6 +147,7 @@ export function HeroSection({
             </div>
 
             <div
+              data-corporate-part={isHome ? undefined : "photo"}
               className="relative h-44 min-w-0 overflow-hidden rounded-2xl sm:h-60 lg:h-full lg:min-h-[420px] lg:rounded-3xl"
               aria-hidden="true"
             >
@@ -158,7 +164,7 @@ export function HeroSection({
                 loading="eager"
               />
 
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,#071a2f_0%,rgba(7,26,47,.45)_22%,transparent_55%),linear-gradient(0deg,rgba(7,26,47,.65),transparent_45%)]" />
+              <div data-corporate-part={isHome ? undefined : "photo-overlay"} className="absolute inset-0 bg-[linear-gradient(90deg,#071a2f_0%,rgba(7,26,47,.45)_22%,transparent_55%),linear-gradient(0deg,rgba(7,26,47,.65),transparent_45%)]" />
             </div>
           </div>
         </div>
@@ -167,7 +173,7 @@ export function HeroSection({
       {isHome ? (
         <HomeHighlights />
       ) : (
-        <HeroBenefits items={corporateTrustItems} />
+        <HeroBenefits items={corporateTrustItems} variant="corporativo" />
       )}
     </>
   );

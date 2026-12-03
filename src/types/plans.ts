@@ -5,6 +5,7 @@ export type PlanFeature = {
 };
 
 export type Plan = {
+  priceUncertain?: boolean;
   id: string;
   name: string;
   slug: string;

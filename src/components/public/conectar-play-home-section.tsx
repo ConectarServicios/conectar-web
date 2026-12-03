@@ -119,7 +119,8 @@ export function ConectarPlayHomeSection({
 
         {unavailable && plans.length === 0 && (
           <p className="public-empty-state mt-8 p-5 sm:p-6">
-            La información no está disponible temporalmente.
+            La información no está disponible temporalmente.{" "}
+            <Link className="font-bold underline" href="/#contacto">Consultanos por Conectar Play.</Link>
           </p>
         )}
       </div>

@@ -76,7 +76,7 @@ export async function savePromotion(_: PromotionActionState, form: FormData): Pr
         fieldErrors: result.error?.code === "23505" ? { slug: "Este slug ya existe." } : undefined,
       };
     }
-    invalidatePublicContent("promotions");
+    await invalidatePublicContent("promotions");
 
     let cleanup = false;
     if (uploaded && previousImage && !/^https?:\/\//.test(previousImage)) {
@@ -97,7 +97,7 @@ async function toggle(form: FormData, column: "active" | "featured") {
   if (!supabase || !id) redirect("/admin/promotions?error=permission");
   const { data, error } = await supabase.from("promotions").update({ [column]: value }).eq("id", id).select("slug").maybeSingle();
   if (error || !data) redirect("/admin/promotions?error=permission");
-    invalidatePublicContent("promotions");
+    await invalidatePublicContent("promotions");
   refresh(data.slug);
   redirect(`/admin/promotions?success=${column}-${value}`);
 }
@@ -123,7 +123,7 @@ export async function deletePromotion(form: FormData) {
     const { data: item } = await supabase.from("promotions").select("slug,image_path").eq("id", id).maybeSingle();
     const { data, error } = await supabase.from("promotions").delete().eq("id", id).select("id").maybeSingle();
     if (error || !data) redirect("/admin/promotions?error=permission");
-    invalidatePublicContent("promotions");
+    await invalidatePublicContent("promotions");
     let cleanup = false;
     if (item?.image_path && !/^https?:\/\//.test(item.image_path)) {
       cleanup = Boolean((await supabase.storage.from(PROMOTIONS_BUCKET).remove([item.image_path])).error);

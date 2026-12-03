@@ -1,6 +1,4 @@
 import { publicRead } from "@/lib/supabase/public-read";
-import { PUBLIC_CACHE_POLICY } from "@/lib/supabase/public-cache";
-import { createPublicClient } from "@/lib/supabase/public";
 import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
@@ -88,33 +86,14 @@ function applyRows(rows: SettingRow[]): SiteConfiguration {
   };
 }
 
-const loadPublicSiteConfiguration = cache(async (): Promise<{
-  configuration: SiteConfiguration;
-  installationPriceAvailable: boolean;
-  unavailable: boolean;
-}> => {
-  return publicRead("getPublicSiteConfiguration", { configuration: SITE_CONFIGURATION_DEFAULTS, installationPriceAvailable: false, unavailable: true }, async () => {
-
-  const supabase = await createPublicClient();
-    const { data, error } = await supabase
-      .from("site_settings")
-      .select("key, value")
-      .in("key", Object.values(SITE_SETTING_KEYS))
-      .eq("is_public", true);
-
-    if (error) {
-      console.error("Unable to load public site configuration", error);
-      return { configuration: SITE_CONFIGURATION_DEFAULTS, installationPriceAvailable: false, unavailable: true };
-    }
-
-    const rows = data ?? [];
-    const priceRow = rows.find((row) => row.key === SITE_SETTING_KEYS.internetInstallationPrice);
-    const installationPriceAvailable = typeof priceRow?.value === "number" && Number.isFinite(priceRow.value) && priceRow.value >= 0;
-    return { configuration: applyRows(rows), installationPriceAvailable, unavailable: false };
-
-  }, { domain: "settings", key: "public", policy: PUBLIC_CACHE_POLICY.live, valid: value => !value.unavailable });
+const loadPublicSiteConfiguration = cache(async () => {
+  const result = await publicRead<SettingRow[]>("settings", []);
+  const rows = result.data;
+  const priceRow = rows.find(row => row.key === SITE_SETTING_KEYS.internetInstallationPrice);
+  return { configuration: applyRows(rows), unavailable: result.unavailable,
+    installationPriceAvailable: typeof priceRow?.value === "number" && Number.isFinite(priceRow.value) && priceRow.value >= 0,
+    priceUncertain: result.priceUncertain };
 });
-
 export async function getPublicSiteConfiguration(): Promise<SiteConfiguration> {
   return (await loadPublicSiteConfiguration()).configuration;
 }
@@ -133,6 +112,7 @@ export async function getPublicInstallationConfiguration() {
   const result = await loadPublicSiteConfiguration();
   return {
     benefitsText: result.configuration.internetInstallationBenefitsText,
+    priceUncertain: result.priceUncertain,
     price: result.installationPriceAvailable
       ? result.configuration.internetInstallationPrice
       : null,

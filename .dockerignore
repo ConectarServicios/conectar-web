@@ -9,3 +9,6 @@ npm-debug.log*
 supabase/.temp
 coverage
 out
+
+# Runtime public snapshots never belong in source or images
+.public-content/

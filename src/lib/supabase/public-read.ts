@@ -1,17 +1,7 @@
-import { unstable_rethrow } from "next/navigation";
-import { publicCache, type PublicCacheOptions } from "./public-cache.ts";
+import { publicCache, type ContentResult } from "./public-cache.ts";
+import type { PublicResource } from "./public-content-definitions.ts";
 
-/** A public content outage is local to the section; never cache a fallback. */
-export async function publicRead<T>(operation: string, fallback: T, read: () => Promise<T>, cache?: PublicCacheOptions<T>): Promise<T> {
-  const execute = async () => {
-    try {
-      return await read();
-    } catch (error) {
-      // Preserve Next.js navigation and rendering control flow.
-      unstable_rethrow(error);
-      console.warn(JSON.stringify({ event: "public_content_unavailable", operation }));
-      return fallback;
-    }
-  };
-  return cache ? publicCache.read(cache, fallback, execute) : execute();
+/** Rendering never starts HTTP or retries. Registration and synchronization belong to server startup. */
+export async function publicRead<T>(resource: PublicResource, fallback: T): Promise<ContentResult<T>> {
+  return publicCache.read(resource, fallback);
 }

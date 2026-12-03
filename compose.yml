@@ -13,5 +13,14 @@ services:
       - .env
     environment:
       NODE_ENV: production
+      PUBLIC_CONTENT_SYNC: enabled
+      PUBLIC_CONTENT_DIR: /app/.public-content
+      PUBLIC_CONTENT_ENV: production
+    volumes:
+      - public-content:/app/.public-content
     ports:
       - "127.0.0.1:3001:3000"
+
+volumes:
+  public-content:
+    name: conectar-web-public-content

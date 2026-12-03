@@ -17,7 +17,7 @@ function refresh() { revalidatePath("/"); revalidatePath("/conectar-play"); reva
 
 export async function savePlaySettings(_state: ConectarPlayActionState, form: FormData): Promise<ConectarPlayActionState> {
   try { const parsed = parsePlaySettings(form); if (!parsed.data) return { message: "Revisá los campos marcados.", fieldErrors: parsed.errors }; const supabase = await authorized(["admin", "super_admin"]); if (!supabase) return { message: "No tenés permiso para modificar la configuración." }; const id = String(form.get("id") ?? ""); const result = id ? await supabase.from("conectar_play_settings").update(parsed.data).eq("id", id).select("id").maybeSingle() : await supabase.from("conectar_play_settings").insert(parsed.data).select("id").single(); if (result.error || !result.data) { console.error("Unable to save Conectar Play settings", result.error); return { message: failure(result.error) }; }
-    invalidatePublicContent("play"); refresh(); return { success: true, message: "Configuración guardada correctamente." };
+    await invalidatePublicContent("play"); refresh(); return { success: true, message: "Configuración guardada correctamente." };
   } catch (error) {
     return operationErrorState(error);
   }
@@ -42,11 +42,11 @@ export async function savePlayFaq(_state: ConectarPlayActionState, form: FormDat
   }
 }
 async function persist(table: PlayTable, data: object, form: FormData): Promise<ConectarPlayActionState> { const supabase = await authorized(); if (!supabase) return { message: "No tenés permiso para realizar esta acción." }; const id = String(form.get("id") ?? ""); const result = id ? await supabase.from(table).update(data).eq("id", id).select("id").maybeSingle() : await supabase.from(table).insert(data).select("id").single(); if (result.error || !result.data) { console.error(`Unable to save ${table}`, result.error); return { message: failure(result.error) }; }
-    invalidatePublicContent("play"); refresh(); redirect("/admin/conectar-play?success=saved"); }
+    await invalidatePublicContent("play"); refresh(); redirect("/admin/conectar-play?success=saved"); }
 
 export async function deletePlayItem(form: FormData) {
   try { const table = String(form.get("table") ?? "") as PlayTable; const allowed: PlayTable[] = ["conectar_play_plans", "conectar_play_packs", "conectar_play_faqs"]; const id = String(form.get("id") ?? ""); const supabase = await authorized(); if (!allowed.includes(table) || !id || !supabase) redirect("/admin/conectar-play?error=permission"); const { data, error } = await supabase.from(table).delete().eq("id", id).select("id").maybeSingle(); if (error || !data) { console.error(`Unable to delete ${table}`, error); redirect("/admin/conectar-play?error=unexpected"); }
-    invalidatePublicContent("play"); refresh(); redirect("/admin/conectar-play?success=deleted");
+    await invalidatePublicContent("play"); refresh(); redirect("/admin/conectar-play?success=deleted");
   } catch (error) {
     redirect("/admin/conectar-play?error=" + operationErrorCode(error));
   }

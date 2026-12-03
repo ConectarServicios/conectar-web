@@ -109,6 +109,7 @@ export function ConectarPlayPlans({
                 {" "}/ mes
               </span>
             </p>
+            {plan.priceUncertain && <p className="mt-2 text-xs leading-5 text-slate-600">Precio sujeto a confirmación comercial.</p>}
             {promotion && promotionText && (
               isHome ? (
                 <div className="mt-4 border-t border-[#D7E4F2] pt-4">

@@ -5,6 +5,7 @@ const currency = new Intl.NumberFormat("es-AR", { style: "currency", currency: "
 
 type PlansSectionProps = Readonly<{
   installationBenefitsText: string | null;
+  installationPriceUncertain?: boolean;
   installationPrice: number | null;
   installationInstallmentCount: number | null;
   installationInstallmentPrice: number | null;
@@ -13,7 +14,7 @@ type PlansSectionProps = Readonly<{
   whatsapp: string | null;
 }>;
 
-export function PlansSection({ installationBenefitsText, installationInstallmentCount, installationInstallmentPrice, installationPrice, plans, unavailable, whatsapp }: PlansSectionProps) {
+export function PlansSection({ installationPriceUncertain, installationBenefitsText, installationInstallmentCount, installationInstallmentPrice, installationPrice, plans, unavailable, whatsapp }: PlansSectionProps) {
   const now = new Date();
   const hasInstallments =
     installationInstallmentCount !== null &&
@@ -31,7 +32,7 @@ export function PlansSection({ installationBenefitsText, installationInstallment
           <p className="mt-5 text-lg leading-8 text-slate-600">Elegí la velocidad que acompaña tus actividades.</p>
         </div>
         {unavailable ? (
-          <p className="public-empty-state mt-8 p-5 sm:p-6" role="status">Los planes no están disponibles temporalmente.</p>
+          <p className="public-empty-state mt-8 p-5 sm:p-6" role="status">Los planes no están disponibles temporalmente. <a className="font-bold underline" href="#contacto">Consultanos por los planes disponibles.</a></p>
         ) : plans.length === 0 ? (
           <p className="public-empty-state mt-8 p-5 sm:p-6">Estamos actualizando nuestros planes disponibles.</p>
         ) : (
@@ -45,6 +46,7 @@ export function PlansSection({ installationBenefitsText, installationInstallment
                 <p className="mt-1 text-3xl font-black tracking-tight text-[#1E3250] sm:text-4xl">
                   {currency.format(installationPrice)}
                 </p>
+                {installationPriceUncertain && <p className="mt-2 text-xs">Precio sujeto a confirmación comercial.</p>}
                 {hasInstallments && (
                   <p className="mt-3 inline-flex rounded-full bg-[#EDF3FA] px-3 py-1.5 text-sm font-bold text-[#1E3250] sm:text-base">
                     También disponible en {installationInstallmentCount} cuotas de {currency.format(installationInstallmentPrice)}

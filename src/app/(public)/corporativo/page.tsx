@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import styles from "./corporate-identity.module.css";
 
 import { ContactSection } from "@/components/public/contact-section";
 import { HeroSection } from "@/components/public/hero-section";
@@ -16,7 +17,7 @@ export default async function CorporativoPage() {
   const contact = await getPublicContactInformation();
 
   return (
-    <main>
+    <main className={styles.identity}>
       <HeroSection segment="corporativo" />
       <HomeCorporativoContent />
       <ContactSection

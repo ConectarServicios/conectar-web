@@ -90,7 +90,7 @@ export default async function ConectarPlayPage() {
           <h2 className="public-heading mt-3 text-[#071C31]">Elegí tu experiencia</h2>
 
           {plansResult.unavailable ? (
-            <p className="public-empty-state" role="status">Los planes de Conectar Play no están disponibles temporalmente.</p>
+            <p className="public-empty-state" role="status">Los planes de Conectar Play no están disponibles temporalmente. <Link className="font-bold underline" href="/#contacto">Consultanos por Conectar Play.</Link></p>
           ) : plans.length ? (
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               <ConectarPlayPlans className="contents" plans={plans} variant="home" />
@@ -190,6 +190,7 @@ export default async function ConectarPlayPage() {
                 Conectar Play activo.
               </p>
             </div>
+            {settings.priceUncertain && <p className="mt-4 text-sm text-slate-600">Precios sujetos a confirmación comercial.</p>}
             {(hasStickRental || settings.onn_sale_price != null) && (
               <div className="mt-8 grid min-w-0 gap-5 md:grid-cols-2">
                 {hasStickRental && (
@@ -229,6 +230,7 @@ export default async function ConectarPlayPage() {
           <div className="public-container">
             <p className="public-eyebrow text-[#315C88]">Packs adicionales</p>
             <h2 className="public-heading mt-3 text-[#071C31]">Sumá más contenido</h2>
+            {packsResult.priceUncertain && <p className="mt-4 text-sm text-slate-600">Precios sujetos a confirmación comercial.</p>}
             <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {packsResult.data.map((pack) => (
                 <article className="flex min-w-0 flex-col rounded-2xl border border-[#D7E4F2] bg-white p-5 shadow-sm sm:p-6" key={pack.id}>

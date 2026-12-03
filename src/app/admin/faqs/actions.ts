@@ -59,7 +59,7 @@ export async function saveFaq(
       : await supabase.from("faqs").insert(parsed.data).select("id").single();
     if (result.error || !result.data)
       return { message: "No pudimos guardar la pregunta frecuente." };
-    invalidatePublicContent("faqs");
+    await invalidatePublicContent("faqs");
     refreshFaqPaths();
     redirect(`/admin/faqs?success=${id ? "updated" : "created"}`);
   } catch (error) {
@@ -79,7 +79,7 @@ async function updateBoolean(form: FormData, field: "active" | "featured") {
     .select("id")
     .maybeSingle();
   if (error || !data) redirect("/admin/faqs?error=permission");
-    invalidatePublicContent("faqs");
+    await invalidatePublicContent("faqs");
   refreshFaqPaths();
   redirect(
     `/admin/faqs?success=${field === "active" ? (value ? "activated" : "deactivated") : value ? "featured" : "unfeatured"}`,
@@ -113,7 +113,7 @@ export async function deleteFaq(form: FormData) {
       .select("id")
       .maybeSingle();
     if (error || !data) redirect("/admin/faqs?error=permission");
-    invalidatePublicContent("faqs");
+    await invalidatePublicContent("faqs");
     refreshFaqPaths();
     redirect("/admin/faqs?success=deleted");
   } catch (error) {

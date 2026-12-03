@@ -3,6 +3,7 @@ export const MESH_PRICING_MODES = ["rental", "purchase"] as const;
 export type MeshPricingMode = (typeof MESH_PRICING_MODES)[number];
 
 export type MeshPricing = {
+  priceUncertain?: boolean;
   id: string;
   mode: MeshPricingMode;
   equipment_count: number;

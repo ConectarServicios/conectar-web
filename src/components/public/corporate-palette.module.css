@@ -1,0 +1,23 @@
+/* Corporate-only palette, shared by the page and its active navigation segment. */
+.palette {
+  --corporate-night: #0b2039;
+  --corporate-deep: #123d66;
+  --corporate-cyan: #00b4d8;
+  --corporate-sky: #a5e4f5;
+  --corporate-white: #f8fafc;
+  --corporate-ice: color-mix(in srgb, var(--corporate-sky) 18%, var(--corporate-white));
+  --corporate-border: color-mix(in srgb, var(--corporate-deep) 18%, var(--corporate-white));
+  --corporate-dark-gradient: linear-gradient(135deg, var(--corporate-night), var(--corporate-deep));
+  --corporate-text-gradient: linear-gradient(110deg, var(--corporate-sky), var(--corporate-cyan));
+}
+
+.segmentActive {
+  composes: palette;
+  background: var(--corporate-text-gradient);
+  color: var(--corporate-night);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--corporate-cyan) 45%, transparent), 0 0 12px color-mix(in srgb, var(--corporate-cyan) 20%, transparent);
+}
+.segmentActive:hover {
+  box-shadow: inset 0 0 0 1px var(--corporate-cyan), 0 0 12px color-mix(in srgb, var(--corporate-cyan) 25%, transparent);
+}
+.segmentActive:focus-visible { outline-color: var(--corporate-sky); }

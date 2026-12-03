@@ -1,8 +1,20 @@
-import { CorporateServiceCard } from "@/components/public/corporate-service-card";
-import { CorporateServicesCta } from "@/components/public/corporate-services-cta";
+import { CorporateServiceExplorer } from "@/components/public/corporate-service-explorer";
+import titleStyles from "@/components/public/corporate-ecosystem.module.css";
 import { getCorporateServicesByGroup } from "@/data/services/queries";
 
 const services = getCorporateServicesByGroup("conectividad");
+
+const serviceImages: Record<string, string> = {
+  "internet-corporativo": "internet-corporativo.webp",
+  "internet-simetrico": "internet-simetrico.webp",
+  "telefonia-ip": "telefonia-ip.webp",
+  "interconexion-sucursales": "interconexion-sucursales.webp",
+  "enlaces-punto-a-punto": "enlaces-punto-a-punto.webp",
+  "redes-cableado-estructurado": "cableado-estructurado.webp",
+  "wifi-empresarial": "wifi-empresarial.webp",
+  "redes-opticas-ftth": "redes-opticas.webp",
+  "medicion-certificacion": "medicion-certificacion.webp",
+};
 
 export function CorporateConnectivitySection() {
   return (
@@ -19,22 +31,20 @@ export function CorporateConnectivitySection() {
             className="font-display mt-4 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-brand-navy text-balance sm:text-4xl lg:text-5xl"
             id="corporate-connectivity-title"
           >
-            Red, fibra e interconexión
+            Red, fibra e{" "}<span className={titleStyles.titleAccent}>interconexión</span>
           </h2>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
-          {services.map((service) => (
-            <CorporateServiceCard
-              accent="corporate"
-              key={service.slug}
-              service={service}
-              tone="slate"
-            />
-          ))}
-        </div>
-
-        <CorporateServicesCta headingId="corporate-connectivity-cta-title" />
+        <CorporateServiceExplorer
+          contactHref="#contacto"
+          id="corporate-connectivity"
+          imageSizes="(min-width: 1280px) 530px, (min-width: 1024px) 45vw, 100vw"
+          label="Servicios de conectividad"
+          services={services.map(({ slug, title, shortDescription, icon }) => ({
+            slug, title, shortDescription, icon,
+            image: "/images/corporativo/conectividad/" + serviceImages[slug],
+          }))}
+        />
       </div>
     </section>
   );

@@ -1,16 +1,14 @@
-/* Only the corporate Hero and its benefits opt into this page-local identity. */
+/* Page-local colors; existing layout and responsive measurements stay unchanged. */
 .identity {
-  --corporate-petroleum: #0b2b35;
-  --corporate-teal: #176b70;
-  --corporate-soft: #eaf4f3;
+  composes: palette from "../../../components/public/corporate-palette.module.css";
 }
 
 .identity [data-corporate-part="hero"] {
-  background: var(--corporate-petroleum);
+  background: var(--corporate-dark-gradient);
 }
 
 .identity [data-corporate-part="decoration"] {
-  background: radial-gradient(ellipse at 85% 20%, rgb(23 107 112 / 0.25), transparent 55%);
+  background: radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--corporate-cyan) 16%, transparent), transparent 55%);
 }
 
 .identity [data-corporate-part="decoration"] > * {
@@ -21,8 +19,8 @@
   display: block;
   opacity: 1;
   background-image:
-    linear-gradient(rgb(104 197 191 / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(104 197 191 / 0.08) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--corporate-cyan) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--corporate-cyan) 8%, transparent) 1px, transparent 1px);
 }
 
 .identity [data-corporate-part="container"] {
@@ -35,20 +33,20 @@
 
 .identity [data-corporate-part="eyebrow"] {
   margin-bottom: 1.5rem;
-  border-color: rgb(104 197 191 / 0.45);
-  background: rgb(23 107 112 / 0.4);
-  color: var(--corporate-soft);
+  border-color: color-mix(in srgb, var(--corporate-cyan) 45%, transparent);
+  background: color-mix(in srgb, var(--corporate-deep) 40%, transparent);
+  color: var(--corporate-sky);
 }
 
 .identity [data-corporate-part="eyebrow"] > span {
-  background: #68c5bf;
-  box-shadow: 0 0 12px rgb(104 197 191 / 0.65);
+  background: var(--corporate-cyan);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--corporate-cyan) 65%, transparent);
 }
 
 .identity [data-corporate-part="description"] {
   max-width: 36rem;
   margin-top: 1.5rem;
-  color: var(--corporate-soft);
+  color: var(--corporate-sky);
 }
 
 .identity [data-corporate-part="actions"] {
@@ -68,14 +66,14 @@
 }
 
 .identity [data-corporate-part="primary"] {
-  background: var(--gradient-home);
-  color: var(--corporate-petroleum);
-  box-shadow: 0 12px 28px -18px rgb(250 100 75 / 0.65);
+  background: var(--corporate-text-gradient);
+  color: var(--corporate-night);
+  box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--corporate-cyan) 40%, transparent);
 }
 
 .identity [data-corporate-part="secondary"] {
-  border-color: rgb(234 244 243 / 0.3);
-  background: var(--corporate-teal);
+  border-color: color-mix(in srgb, var(--corporate-sky) 30%, transparent);
+  background: var(--corporate-deep);
   color: white;
   font-weight: 700;
 }
@@ -86,7 +84,7 @@
 }
 
 .identity [data-corporate-part="actions"] > a:focus-visible {
-  outline: 2px solid var(--corporate-soft);
+  outline: 2px solid var(--corporate-sky);
   outline-offset: 4px;
 }
 
@@ -94,20 +92,20 @@
   height: auto;
   min-height: 0;
   aspect-ratio: 16 / 9;
-  border: 1px solid rgb(234 244 243 / 0.25);
+  border: 1px solid color-mix(in srgb, var(--corporate-sky) 25%, transparent);
   border-radius: 1.5rem;
   box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
 }
 
 .identity [data-corporate-part="photo-overlay"] {
-  background: linear-gradient(0deg, rgb(11 43 53 / 0.45), transparent 60%);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--corporate-night) 45%, transparent), transparent 60%);
 }
 
 /* Corporate cards retain the shared benefits layout and iconography. */
 .identity [data-corporate-part="benefits"] {
   border: 0;
-  border-bottom: 1px solid rgb(23 107 112 / 0.25);
-  background: var(--corporate-petroleum);
+  border-bottom: 1px solid color-mix(in srgb, var(--corporate-deep) 25%, transparent);
+  background: var(--corporate-dark-gradient);
   padding-block: 1.25rem;
   color: white;
 }
@@ -120,23 +118,23 @@
   /* Home rows grow with their longer copy; these minimums reserve the same space. */
   min-height: var(--corporate-benefit-min-height, 6.125rem);
   gap: 0.75rem;
-  border: 1px solid rgb(104 197 191 / 0.3);
+  border: 1px solid color-mix(in srgb, var(--corporate-cyan) 30%, transparent);
   border-radius: 1rem;
-  background: #103b43;
+  background: var(--corporate-deep);
   padding: 1rem;
   box-shadow: 0 4px 12px -8px rgb(0 0 0 / 0.25);
   transition: border-color 150ms, background-color 150ms;
 }
 
 .identity [data-corporate-part="benefits"] li:hover {
-  border-color: rgb(104 197 191 / 0.55);
-  background: #12444b;
+  border-color: color-mix(in srgb, var(--corporate-cyan) 55.00000000000001%, transparent);
+  background: color-mix(in srgb, var(--corporate-deep) 88%, var(--corporate-cyan));
 }
 
 .identity [data-corporate-part="benefits"] li > span:first-child {
-  border-color: rgb(104 197 191 / 0.25);
-  background: var(--corporate-petroleum);
-  color: #68c5bf;
+  border-color: color-mix(in srgb, var(--corporate-cyan) 25%, transparent);
+  background: var(--corporate-dark-gradient);
+  color: var(--corporate-cyan);
 }
 
 .identity [data-corporate-part="benefits"] strong {
@@ -144,7 +142,7 @@
 }
 
 .identity [data-corporate-part="benefits"] strong + span {
-  color: #c9e1df;
+  color: var(--corporate-sky);
 }
 
 @media (min-width: 25rem) and (max-width: 439px) {
@@ -234,4 +232,74 @@
   .identity [data-corporate-part="actions"] > a:hover {
     transform: none;
   }
+}
+
+/* Scope the existing inline Tailwind corporate utilities to this page. */
+
+.identity :global(.text-corporate-accent-strong) { color: var(--corporate-deep); }
+
+.identity :global(.text-corporate-accent-soft) { color: var(--corporate-sky); }
+
+.identity :global(.bg-corporate-accent) { background-color: var(--corporate-deep); }
+
+.identity :global(.bg-corporate-accent-strong) { background-color: var(--corporate-deep); }
+
+.identity :global(.bg-corporate-surface) { background-color: var(--corporate-white); }
+
+.identity :global(.bg-corporate-surface-soft) { background-color: var(--corporate-ice); }
+
+.identity :global(.border-corporate-border) { border-color: var(--corporate-border); }
+
+.identity :global(.text-brand-navy) { color: var(--corporate-night); }
+
+.identity :global(.bg-brand-navy-deep) { background: var(--corporate-dark-gradient); }
+
+.identity [data-contact-variant="corporativo"] { background: var(--corporate-dark-gradient); }
+
+.identity [class~="border-corporate-accent/15"] { border-color: color-mix(in srgb, var(--corporate-cyan) 15%, transparent); }
+
+.identity [class~="bg-corporate-accent/[0.055]"] { background-color: color-mix(in srgb, var(--corporate-cyan) 5.5%, transparent); }
+
+.identity [class~="bg-corporate-accent/[0.06]"] { background-color: color-mix(in srgb, var(--corporate-cyan) 6%, transparent); }
+
+.identity [class~="hover:border-corporate-accent/40"]:hover { border-color: color-mix(in srgb, var(--corporate-cyan) 40%, transparent); }
+
+.identity [class~="bg-corporate-accent/[0.07]"] { background-color: color-mix(in srgb, var(--corporate-cyan) 7%, transparent); }
+
+.identity [class~="before:bg-corporate-accent"]::before { background-color: var(--corporate-cyan); }
+
+.identity [class~="hover:border-corporate-accent/50"]:hover { border-color: color-mix(in srgb, var(--corporate-cyan) 50%, transparent); }
+
+.identity [class~="hover:before:bg-corporate-accent-strong"]:hover::before { background-color: var(--corporate-deep); }
+
+.identity [class~="hover:border-corporate-accent/30"]:hover { border-color: color-mix(in srgb, var(--corporate-cyan) 30%, transparent); }
+
+.identity :global(.group):hover [class~="group-hover:bg-corporate-accent/15"] { background-color: color-mix(in srgb, var(--corporate-cyan) 15%, transparent); }
+
+.identity :global(.group):hover [class~="group-hover:text-corporate-accent-strong"] { color: var(--corporate-deep); }
+
+.identity :global(.group):hover [class~="group-hover:bg-corporate-accent"] { background-color: var(--corporate-deep); }
+
+.identity [class~="border-corporate-accent/20"] { border-color: color-mix(in srgb, var(--corporate-cyan) 20%, transparent); }
+
+.identity [class~="hover:bg-corporate-accent-strong"]:hover { background-color: var(--corporate-deep); }
+
+.identity [class~="focus-visible:outline-corporate-accent"]:focus-visible { outline-color: var(--corporate-deep); }
+
+.identity [class~="bg-corporate-accent/5"] { background-color: color-mix(in srgb, var(--corporate-cyan) 5%, transparent); }
+
+.identity [class~="text-[#123b9e]"] { color: var(--corporate-deep); }
+.identity [data-contact-variant="corporativo"] [class~="text-[#9bb7ff]"] { color: var(--corporate-sky); }
+
+.identity [data-corporate-part="title-highlight"] { color: var(--corporate-sky); }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .identity [data-corporate-part="title-highlight"] {
+    background-image: var(--corporate-text-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .identity [data-corporate-part="title-highlight"] { background: none; color: CanvasText; }
 }

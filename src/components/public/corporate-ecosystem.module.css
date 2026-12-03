@@ -1,0 +1,153 @@
+.titleAccent {
+  color: var(--corporate-deep);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .titleAccent {
+    /* Keep the cyan end readable on the light section background. */
+    background-image: linear-gradient(110deg, var(--corporate-deep), color-mix(in srgb, var(--corporate-cyan) 72%, var(--corporate-deep)));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+.ecosystem {
+  --ecosystem-gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.core {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  border: 1px solid color-mix(in srgb, var(--corporate-sky) 25%, transparent);
+  border-radius: 1rem;
+  background: var(--corporate-dark-gradient);
+  padding: 1.25rem;
+  text-align: center;
+  box-shadow: 0 8px 24px -16px color-mix(in srgb, var(--corporate-night) 45%, transparent);
+}
+
+.coreTitle {
+  color: var(--corporate-white);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.coreDescription {
+  margin-top: 0.25rem;
+  color: var(--corporate-sky);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.connections {
+  position: relative;
+  height: 2rem;
+  pointer-events: none;
+}
+
+.connections svg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: visible;
+}
+
+.branchLeft,
+.branchRight {
+  display: none;
+}
+
+.branchCenter {
+  left: calc(50% - 1px);
+  width: 2px;
+}
+
+.connections path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.fiber {
+  stroke: color-mix(in srgb, var(--corporate-sky) 70%, var(--corporate-deep));
+  stroke-width: 1.25px;
+}
+
+.pulse {
+  stroke: var(--corporate-cyan);
+  stroke-width: 2px;
+  stroke-dasharray: 0.1 0.9;
+  filter: drop-shadow(0 0 2px var(--corporate-cyan));
+  animation: transmit 3s linear infinite;
+}
+
+.branchCenter .pulse { animation-delay: -1s; }
+.branchRight .pulse { animation-delay: -2s; }
+
+.solution {
+  position: relative;
+}
+
+/* In a stacked layout, short stems keep the ecosystem visually connected. */
+.solution + .solution::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--ecosystem-gap));
+  left: calc(50% - 0.625px);
+  width: 1.25px;
+  height: var(--ecosystem-gap);
+  background: color-mix(in srgb, var(--corporate-sky) 70%, var(--corporate-deep));
+}
+
+.solution::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--corporate-cyan);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--corporate-cyan) 45%, transparent);
+}
+
+@keyframes transmit {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (min-width: 48rem) {
+  .connections { height: 4rem; }
+
+  .branchLeft,
+  .branchRight {
+    display: block;
+    width: calc(33.333333% + var(--ecosystem-gap) / 3);
+  }
+
+  .branchLeft { left: calc(16.666667% - var(--ecosystem-gap) / 3); }
+  .branchRight { left: 50%; }
+  .solution + .solution::before { display: none; }
+}
+
+@media (min-width: 64rem) {
+  .ecosystem { --ecosystem-gap: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+    animation: none;
+    filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .titleAccent {
+    background: none;
+    color: CanvasText;
+  }
+}

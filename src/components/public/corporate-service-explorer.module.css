@@ -1,0 +1,220 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  min-width: 0;
+}
+
+.panel {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--corporate-border);
+  border-radius: 1.5rem;
+  background: var(--corporate-dark-gradient);
+  box-shadow: 0 12px 28px -22px color-mix(in srgb, var(--corporate-night) 45%, transparent);
+}
+
+.visual {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 5;
+  background-position: center;
+  background-size: cover;
+}
+
+.image { object-fit: cover; }
+
+/* The last decoded image remains behind this short reveal, so no blank frame appears. */
+.imageEntering { animation: imageReveal 160ms ease both; }
+
+@keyframes imageReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 15%, color-mix(in srgb, var(--corporate-night) 25%, transparent) 55%, var(--corporate-night));
+}
+
+.content {
+  padding: 0.75rem 1rem 1rem;
+  background: linear-gradient(180deg, var(--corporate-night), transparent);
+}
+
+/* Overlapping grid cells reserve the tallest real copy, without a fixed height. */
+.details { display: grid; }
+
+.detail {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.detailActive {
+  visibility: visible;
+  opacity: 1;
+}
+
+.title {
+  color: var(--corporate-white);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 0.625rem;
+  color: color-mix(in srgb, var(--corporate-sky) 65%, var(--corporate-white));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1rem;
+  border: 1px solid color-mix(in srgb, var(--corporate-sky) 50%, transparent);
+  border-radius: 0.75rem;
+  background: var(--corporate-text-gradient);
+  padding: 0.75rem 1rem;
+  color: var(--corporate-night);
+  font-weight: 700;
+  text-align: center;
+  transition: filter 150ms;
+}
+
+.contact:hover { filter: brightness(1.05); }
+.contact svg { flex-shrink: 0; }
+
+.contact:focus-visible,
+.detail:focus-visible {
+  outline: 2px solid var(--corporate-sky);
+  outline-offset: 4px;
+}
+
+.tabs {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 4.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--corporate-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.75rem 1rem;
+  color: var(--corporate-deep);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 0.75rem 0 0 0.75rem;
+  background: transparent;
+}
+
+.tab:hover:not([aria-selected="true"]) { background: var(--corporate-ice); }
+
+.tab[aria-selected="true"] {
+  border-bottom-color: transparent;
+  border-radius: 0.75rem;
+  background: var(--corporate-ice);
+}
+
+.tab[aria-selected="true"]::before { background: var(--corporate-cyan); }
+
+.rowIcon { flex-shrink: 0; }
+
+.rowTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+}
+
+.tab[aria-selected="true"] .rowTitle { font-weight: 700; }
+
+.tab[aria-selected="true"] .rowIcon {
+  color: color-mix(in srgb, var(--corporate-cyan) 72%, var(--corporate-deep));
+}
+
+.tab:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--corporate-deep);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) and (min-height: 42rem) {
+  .panel {
+    position: sticky;
+    top: 5rem;
+    z-index: 2;
+    align-self: stretch;
+  }
+
+  .tab { scroll-margin-top: 28rem; }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: stretch;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .visual {
+    flex: 1;
+    min-height: 12rem;
+    aspect-ratio: auto;
+  }
+
+  .content { padding: 0 1.75rem 1.75rem; }
+  .title { font-size: 1.75rem; }
+  .description { font-size: 1rem; line-height: 1.75; }
+  .contact { margin-top: 1.5rem; }
+  .tab { flex: 1; min-height: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageEntering { animation: none; }
+
+  .detail,
+  .contact,
+  .tab { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .tab[aria-selected="true"] { outline: 2px solid Highlight; }
+  .tab[aria-selected="true"]::before { background: Highlight; }
+}

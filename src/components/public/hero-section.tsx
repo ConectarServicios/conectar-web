@@ -112,7 +112,12 @@ export function HeroSection({
                 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.04em] text-balance"
                 id="public-hero-title"
               >
-                {current.title}
+                {isHome ? current.title : (
+                  <>
+                    {current.title.slice(0, current.title.lastIndexOf("infraestructura IT."))}
+                    <span data-corporate-part="title-highlight">{current.title.slice(current.title.lastIndexOf("infraestructura IT."))}</span>
+                  </>
+                )}
               </h1>
 
               <p data-corporate-part={isHome ? undefined : "description"} className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">

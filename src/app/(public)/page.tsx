@@ -1,7 +1,5 @@
-import { PUBLIC_CACHE_POLICY } from "@/lib/supabase/public-cache";
-import { successful } from "@/lib/supabase/public-cache-validation";
 import { Suspense } from "react";
-import { publicRead } from "@/lib/supabase/public-read";
+import { getPublicPlans } from "@/lib/supabase/plans";
 import type { Metadata } from "next";
 import styles from "./home-identity.module.css";
 
@@ -12,7 +10,6 @@ import { HomeSocialProofSection } from "@/components/public/home-social-proof-se
 import { ContactSection } from "@/components/public/contact-section";
 import { createPublicClient } from "@/lib/supabase/public";
 import { getPlayPlans, getPlaySettings } from "@/lib/supabase/conectar-play";
-import type { Plan } from "@/types/plans";
 import { getPublicContactInformation } from "@/lib/supabase/contact-information";
 import { NewsHomeSection } from "@/components/public/news-home-section";
 import { getPublicFeaturedAlert, getPublicNews, newsImageUrl } from "@/lib/supabase/news";
@@ -36,37 +33,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://conectarservicios.com.ar/" },
   robots: { index: true, follow: true },
 };
-
-type PublicData<T> = {
-  data: T[];
-  unavailable: boolean;
-};
-
-async function getPublicPlans(): Promise<PublicData<Plan>> {
-  return publicRead<PublicData<Plan>>("getPublicPlans", { data: [], unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error } = await supabase
-      .from("plans")
-      .select(
-        "id, name, slug, speed_mbps, upload_speed_mbps, description, regular_price, promotional_price, promotion_label, promotion_start, promotion_end, featured, active, display_order, plan_features(id, text, display_order)",
-      )
-      .eq("active", true)
-      .order("display_order", { ascending: true })
-      .order("speed_mbps", { ascending: true })
-      .order("name", { ascending: true })
-      .order("display_order", {
-        ascending: true,
-        referencedTable: "plan_features",
-      });
-
-    if (error) {
-      console.error("Unable to load public plans", error);
-      return { data: [], unavailable: true };
-    }
-
-    return { data: (data ?? []) as Plan[], unavailable: false };
-  }, { domain: "plans", key: "home", policy: PUBLIC_CACHE_POLICY.live, valid: successful });
-}
 
 export default function HogarPage() {
   const promotions = getPublicPromotions("home", 3);
@@ -104,7 +70,7 @@ async function HomePromotions({ result }: { result: ReturnType<typeof getPublicP
 }
 async function HomePlans() {
   const [plans, installation, contact] = await Promise.all([getPublicPlans(), getPublicInstallationConfiguration(), getPublicContactInformation()]);
-  return <PlansSection installationBenefitsText={installation.benefitsText} installationInstallmentCount={installation.installmentCount} installationInstallmentPrice={installation.installmentPrice} installationPrice={installation.price} plans={plans.data} unavailable={plans.unavailable} whatsapp={contact.data?.whatsapp ?? null} />;
+  return <PlansSection installationPriceUncertain={installation.priceUncertain} installationBenefitsText={installation.benefitsText} installationInstallmentCount={installation.installmentCount} installationInstallmentPrice={installation.installmentPrice} installationPrice={installation.price} plans={plans.data} unavailable={plans.unavailable} whatsapp={contact.data?.whatsapp ?? null} />;
 }
 async function HomePlay() {
   const [settings, plans] = await Promise.all([getPlaySettings(), getPlayPlans()]);

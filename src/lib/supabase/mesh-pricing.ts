@@ -1,9 +1,5 @@
-import { createPublicClient } from "@/lib/supabase/public";
 import { cache } from "react";
 import { publicRead } from "@/lib/supabase/public-read";
-import { PUBLIC_CACHE_POLICY } from "@/lib/supabase/public-cache";
-import { successful } from "@/lib/supabase/public-cache-validation";
-import type { PublicResult } from "@/lib/supabase/public-result";
 
 import { createClient } from "@/lib/supabase/server";
 import type { MeshPricing } from "@/types/mesh-pricing";
@@ -17,14 +13,9 @@ function normalizeRows(rows: unknown[] | null): MeshPricing[] {
   });
 }
 
-export const getPublicMeshPricing = cache(async (): Promise<MeshPricing[]> => {
-  const result = await publicRead<PublicResult<MeshPricing[]>>("getPublicMeshPricing", { data: [], unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error } = await supabase.from("mesh_pricing").select(MESH_PRICING_SELECT).eq("active", true)
-      .order("mode", { ascending: false }).order("equipment_count", { ascending: true }).order("display_order", { ascending: true });
-    return { data: error ? [] : normalizeRows(data), unavailable: Boolean(error) };
-  }, { domain: "mesh", key: "pricing", policy: PUBLIC_CACHE_POLICY.live, valid: successful });
-  return result.data;
+export const getPublicMeshPricing = cache(async () => {
+  const result = await publicRead<MeshPricing[]>("mesh", []);
+  return { ...result, data: result.data.filter(row => row.active).sort((a,b) => b.mode.localeCompare(a.mode) || a.equipment_count-b.equipment_count || a.display_order-b.display_order).map(row => ({ ...row, priceUncertain: result.priceUncertain })) };
 });
 
 export async function getAdminMeshPricing() {

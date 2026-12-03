@@ -65,7 +65,7 @@ export async function saveNews(previous: NewsActionState, formData: FormData): P
       if (uploaded) await auth.supabase.storage.from(NEWS_BUCKET).remove([uploaded]);
       return { message: dbMessage(result.error?.code), fieldErrors: result.error?.code === "23505" ? { slug: "Este slug ya existe." } : undefined };
     }
-    invalidatePublicContent("news");
+    await invalidatePublicContent("news");
     let cleanup = false;
     if (uploaded && oldImage && uploaded !== oldImage) {
       const { error } = await auth.supabase.storage.from(NEWS_BUCKET).remove([oldImage]); cleanup = Boolean(error);
@@ -91,7 +91,7 @@ export async function updateNewsState(formData: FormData) {
     }
     const { data, error } = await auth.supabase.from("news").update(values).eq("id", id).select("id").maybeSingle();
     if (error || !data) redirect("/admin/news?error=permission");
-    invalidatePublicContent("news");
+    await invalidatePublicContent("news");
     refresh(); redirect(`/admin/news?success=${status}`);
   } catch (error) {
     redirect("/admin/news?error=" + operationErrorCode(error));
@@ -103,7 +103,7 @@ export async function toggleNewsFeatured(formData: FormData) {
     if (!auth || !id) redirect("/admin/news?error=permission");
     const { data, error } = await auth.supabase.from("news").update({ featured }).eq("id", id).select("id").maybeSingle();
     if (error || !data) redirect("/admin/news?error=permission");
-    invalidatePublicContent("news"); refresh(); redirect(`/admin/news?success=${featured ? "featured" : "unfeatured"}`);
+    await invalidatePublicContent("news"); refresh(); redirect(`/admin/news?success=${featured ? "featured" : "unfeatured"}`);
   } catch (error) {
     redirect("/admin/news?error=" + operationErrorCode(error));
   }
@@ -115,7 +115,7 @@ export async function deleteNews(formData: FormData) {
     const { data: item } = await auth.supabase.from("news").select("cover_image").eq("id", id).maybeSingle();
     const { data, error } = await auth.supabase.from("news").delete().eq("id", id).select("id").maybeSingle();
     if (error || !data) redirect("/admin/news?error=permission");
-    invalidatePublicContent("news");
+    await invalidatePublicContent("news");
     let cleanup = false; if (item?.cover_image) { const result = await auth.supabase.storage.from(NEWS_BUCKET).remove([item.cover_image]); cleanup = Boolean(result.error); }
     refresh(); redirect(`/admin/news?success=deleted${cleanup ? "&error=image-cleanup" : ""}`);
   } catch (error) {

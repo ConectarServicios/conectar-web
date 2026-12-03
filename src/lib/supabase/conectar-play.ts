@@ -1,44 +1,18 @@
-import { publicFailure } from "@/lib/supabase/public-result";
-import { PUBLIC_CACHE_POLICY } from "@/lib/supabase/public-cache";
-import { validList, validFaq, successful } from "@/lib/supabase/public-cache-validation";
-import { publicRead } from "@/lib/supabase/public-read";
-import { createPublicClient } from "@/lib/supabase/public";
+import { publicRead } from "./public-read";
 import type { ConectarPlayFaq, ConectarPlayPack, ConectarPlayPlan, ConectarPlaySettings } from "@/types/conectar-play";
-import type { PublicResult } from "@/lib/supabase/public-result";
-
-export async function getPlaySettings(): Promise<PublicResult<ConectarPlaySettings | null>> {
-  return publicRead<PublicResult<ConectarPlaySettings | null>>("getPlaySettings", { data: null, unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error, status } = await supabase.from("conectar_play_settings").select("*").eq("active", true).maybeSingle();
-    if (error) console.error("Unable to load public Conectar Play settings", error);
-    if (error) return publicFailure(null, status);
-    return { data: data as ConectarPlaySettings | null, unavailable: false };
-  }, { domain: "play", key: "settings", policy: PUBLIC_CACHE_POLICY.live, valid: successful });
+export async function getPlaySettings() {
+  const result = await publicRead<ConectarPlaySettings[]>("play-settings", []);
+  return { ...result, data: result.data[0] ? { ...result.data[0], priceUncertain: result.priceUncertain } : null };
 }
-export async function getPlayPlans(): Promise<PublicResult<ConectarPlayPlan[]>> {
-  return publicRead<PublicResult<ConectarPlayPlan[]>>("getPlayPlans", { data: [], unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error, status } = await supabase.from("conectar_play_plans").select("*").eq("active", true).order("display_order").order("name");
-    if (error) console.error("Unable to load public Conectar Play plans", error);
-    if (error) return publicFailure([], status);
-    return { data: data as ConectarPlayPlan[], unavailable: false };
-  }, { domain: "play", key: "plans", policy: PUBLIC_CACHE_POLICY.live, valid: successful });
+export async function getPlayPlans() {
+  const result = await publicRead<ConectarPlayPlan[]>("play-plans", []);
+  return { ...result, data: result.data.filter(row => row.active).sort((a,b) => a.display_order-b.display_order || a.name.localeCompare(b.name)).map(row => ({ ...row, priceUncertain: result.priceUncertain })) };
 }
-export async function getPlayPacks(): Promise<PublicResult<ConectarPlayPack[]>> {
-  return publicRead<PublicResult<ConectarPlayPack[]>>("getPlayPacks", { data: [], unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error, status } = await supabase.from("conectar_play_packs").select("*").eq("active", true).order("display_order").order("name");
-    if (error) console.error("Unable to load public Conectar Play packs", error);
-    if (error) return publicFailure([], status);
-    return { data: data as ConectarPlayPack[], unavailable: false };
-  }, { domain: "play", key: "packs", policy: PUBLIC_CACHE_POLICY.live, valid: successful });
+export async function getPlayPacks() {
+  const result = await publicRead<ConectarPlayPack[]>("play-packs", []);
+  return { ...result, data: result.data.filter(row => row.active).sort((a,b) => a.display_order-b.display_order || a.name.localeCompare(b.name)).map(row => ({ ...row, priceUncertain: result.priceUncertain })) };
 }
-export async function getPlayFaqs(): Promise<PublicResult<ConectarPlayFaq[]>> {
-  return publicRead<PublicResult<ConectarPlayFaq[]>>("getPlayFaqs", { data: [], unavailable: true }, async () => {
-    const supabase = await createPublicClient();
-    const { data, error, status } = await supabase.from("conectar_play_faqs").select("id,question,answer,active,display_order").eq("active", true).order("display_order").order("question");
-    if (error) console.error("Unable to load public Conectar Play FAQs", error);
-    if (error) return publicFailure([], status);
-    return { data: data as ConectarPlayFaq[], unavailable: false };
-  }, { domain: "play", key: "faqs", policy: PUBLIC_CACHE_POLICY.information, valid: value => validList(value, validFaq) });
+export async function getPlayFaqs() {
+  const result = await publicRead<ConectarPlayFaq[]>("play-faqs", []);
+  return { ...result, data: result.data.filter(row => row.active).sort((a,b) => a.display_order-b.display_order || a.question.localeCompare(b.question)) };
 }

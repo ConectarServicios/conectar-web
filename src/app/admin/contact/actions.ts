@@ -54,7 +54,7 @@ export async function saveContactInformation(
       return { message: "No pudimos guardar los datos de contacto. Intentá nuevamente." };
     }
 
-    invalidatePublicContent("contact");
+    await invalidatePublicContent("contact");
     revalidatePath("/");
     revalidatePath("/admin/contact");
     return { success: true, message: "Los datos de contacto se guardaron correctamente." };

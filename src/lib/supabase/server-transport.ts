@@ -58,6 +58,7 @@ export function createServerTransport(options: {
   fetchImpl?: typeof fetch;
   budgets?: Record<SupabaseOperationKind, number>;
   diagnostic?: (entry: Diagnostic) => void;
+  beforeMutation?: (operation: string) => Promise<undefined | (() => Promise<void>)>;
 } = {}) {
   const context = new AsyncLocalStorage<Scope>();
   const budgets = options.budgets ?? SUPABASE_BUDGET_MS;
@@ -80,6 +81,7 @@ export function createServerTransport(options: {
     let status: number | undefined;
     let uncertainWrite = false;
     let onAbort: () => void = () => {};
+    let finishMutation: undefined | (() => Promise<void>);
     try {
       const aborted = new Promise<never>((_, reject) => {
         onAbort = () => reject(controller.signal.reason);
@@ -89,6 +91,12 @@ export function createServerTransport(options: {
       const value = await Promise.race([
         aborted,
         context.run(scope, async () => {
+          controller.signal.throwIfAborted();
+          if (isWrite(operation.kind) && options.beforeMutation) {
+            const finish = await options.beforeMutation(operation.name);
+            if (controller.signal.aborted) { await finish?.(); controller.signal.throwIfAborted(); }
+            finishMutation = finish;
+          }
           controller.signal.throwIfAborted();
           return await task();
         }),
@@ -120,6 +128,11 @@ export function createServerTransport(options: {
       parent?.controller.signal.removeEventListener("abort", abortFromParent);
       // Prevent late SDK retries from opening new connections after this operation.
       controller.abort(new DOMException("Operation finished", "AbortError"));
+      if (finishMutation) {
+        try { await finishMutation(); } catch {
+          if (outcome === "ok") throw new SupabaseOperationError("APP_WRITE_UNCERTAIN", true);
+        }
+      }
       const durationMs = Date.now() - started;
       if (outcome !== "ok" || durationMs >= budgetMs * 0.8) {
         diagnostic({ event: "supabase_operation", operation: operation.name, kind: operation.kind,

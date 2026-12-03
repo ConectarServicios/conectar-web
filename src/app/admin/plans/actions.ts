@@ -56,7 +56,7 @@ export async function savePlan(previous: PlanActionState, formData: FormData): P
       console.error("Unable to persist plan and features", error);
       return { message: databaseMessage(error.code) };
     }
-    invalidatePublicContent("plans");
+    await invalidatePublicContent("plans");
     revalidatePath("/admin/plans");
     redirect(`/admin/plans?success=${editing ? "updated" : "created"}`);
   } catch (error) {
@@ -75,7 +75,7 @@ export async function togglePlanActive(formData: FormData) {
       console.error("Unable to toggle plan", error);
       redirect(`/admin/plans?error=${error?.code === "42501" || !data ? "permission" : "unexpected"}`);
     }
-    invalidatePublicContent("plans");
+    await invalidatePublicContent("plans");
     revalidatePath("/admin/plans");
     redirect(`/admin/plans?success=${active ? "activated" : "deactivated"}`);
   } catch (error) {
@@ -93,7 +93,7 @@ export async function deletePlan(formData: FormData) {
       console.error("Unable to delete plan", error);
       redirect(`/admin/plans?error=${error?.code === "42501" || !data ? "permission" : "unexpected"}`);
     }
-    invalidatePublicContent("plans");
+    await invalidatePublicContent("plans");
     revalidatePath("/admin/plans");
     redirect("/admin/plans?success=deleted");
   } catch (error) {

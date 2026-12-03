@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WhatsAppIcon } from "@/components/public/whatsapp-icon";
 import { getPublicContactInformation } from "@/lib/supabase/contact-information";
 import { getPublicMeshPricing } from "@/lib/supabase/mesh-pricing";
@@ -11,11 +12,12 @@ const priceFormatter = new Intl.NumberFormat("es-AR", {
 });
 
 export async function MeshPricingSection() {
-  const [pricing, contact] = await Promise.all([
+  const [result, contact] = await Promise.all([
     getPublicMeshPricing(),
     getPublicContactInformation(),
   ]);
-  if (pricing.length === 0) return null;
+  const pricing = result.data;
+  if (!result.unavailable && pricing.length === 0) return null;
 
   const rentals = pricing.filter((item) => item.mode === "rental");
   const purchase = pricing.find((item) => item.mode === "purchase");
@@ -32,6 +34,9 @@ export async function MeshPricingSection() {
           Elegí la opción que mejor se adapta a tu hogar
         </h2>
         <p className="mt-3 max-w-2xl leading-7 text-slate-600">Podés sumar uno o más equipos Mesh en modalidad de alquiler o adquirirlos.</p>
+
+        {result.unavailable && <p className="mt-5 text-sm text-slate-600" role="status">Los precios no están disponibles temporalmente. <Link className="font-bold underline" href="/#contacto">Consultanos por WiFi Power Mesh.</Link></p>}
+        {result.priceUncertain && <p className="mt-4 text-sm text-slate-600">Precios sujetos a confirmación comercial.</p>}
 
         {rentals.length > 0 && (
           <div className="mt-8">

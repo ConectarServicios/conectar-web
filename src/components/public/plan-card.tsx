@@ -58,6 +58,7 @@ export function PlanCard({ plan, now, whatsapp }: Readonly<{ plan: Plan; now: Da
           </>
         )}
       </div>
+        {plan.priceUncertain && <p className="mb-3 text-xs leading-5 text-slate-600">Precio sujeto a confirmación comercial.</p>}
       <div className="mt-auto">
         {plan.plan_features.length > 0 && (
           <ul className="space-y-2.5 border-t border-[#D5E2F0] pt-5" aria-label={`Características de ${plan.name}`}>

@@ -6,9 +6,10 @@ type HeroBenefit = Readonly<{
   icon: LucideIcon;
 }>;
 
-export function HeroBenefits({ items }: Readonly<{ items: readonly HeroBenefit[] }>) {
+export function HeroBenefits({ items, variant = "hogar" }: Readonly<{ items: readonly HeroBenefit[]; variant?: "hogar" | "corporativo" }>) {
   return (
     <aside
+      data-corporate-part={variant === "corporativo" ? "benefits" : undefined}
       className="border-y border-[#315C88]/40 bg-[#0a2238] py-4 text-white sm:py-5"
       aria-label="Razones para elegir Conectar Servicios"
     >

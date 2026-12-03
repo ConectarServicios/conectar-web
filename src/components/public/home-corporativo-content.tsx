@@ -22,7 +22,7 @@ const layers: ReadonlyArray<{
   },
   {
     title: "Infraestructura",
-    description: "Nube ConectarCloud, servidores y storage",
+    description: "Nube ConectarCloud, servidores y almacenamiento",
     icon: Server,
   },
   {
@@ -37,62 +37,47 @@ export function HomeCorporativoContent() {
     <>
       <section
         aria-labelledby="corporate-integrated-it-title"
-        className="relative isolate scroll-mt-20 overflow-hidden border-b border-corporate-border bg-corporate-surface py-20 sm:py-24 lg:py-28"
+        className="scroll-mt-20 bg-[#F7F9FC] py-16 sm:py-20"
         id="servicios"
       >
-        <div className="absolute inset-0 -z-10" aria-hidden="true">
-          <div className="absolute -top-32 right-0 size-[30rem] rounded-full bg-corporate-accent/[0.07] blur-3xl" />
-        </div>
-
-        <div className="public-container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.82fr)] lg:gap-16 xl:gap-24">
-          <div>
-            <p className="text-xs font-black tracking-[0.2em] text-corporate-accent-strong uppercase sm:text-sm">
-              Por qué Conectar
+        <div className="public-container">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-black tracking-[0.18em] text-[#176B70] uppercase">
+              POR QUÉ CONECTAR
             </p>
             <h2
-              className="font-display mt-4 max-w-3xl text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-brand-navy text-balance sm:text-4xl lg:text-5xl"
+              className="font-display mt-3 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-[#0B2B35] text-balance sm:text-4xl lg:text-5xl"
               id="corporate-integrated-it-title"
             >
-              Toda tu IT integrada, sin sumar proveedores
+              Toda tu IT integrada.
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              La mayoría de las empresas arma su tecnología con un proveedor de internet, otro de servidores y otro de seguridad. Nosotros lo resolvemos en una sola relación, con una única puerta de entrada para todo.
+            <p className="mt-4 text-base leading-7 text-slate-600 text-balance sm:text-lg">
+              Tres soluciones. Un único proveedor tecnológico.
             </p>
-
-            <ul className="mt-8 flex list-none flex-wrap gap-2.5">
-              {benefits.map((benefit) => (
-                <li className="flex min-h-9 items-center gap-2 rounded-full border border-corporate-accent/15 bg-corporate-accent/[0.07] px-3 py-1.5 text-sm font-bold text-brand-navy" key={benefit}>
-                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-corporate-accent/10 text-corporate-accent-strong" aria-hidden="true">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
-                  {benefit}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-corporate-accent/25 bg-brand-navy-deep px-5 py-6 shadow-xl shadow-slate-950/10 sm:px-7 sm:py-7">
-            <h3 className="text-center text-xs font-black tracking-[0.2em] text-corporate-accent-soft uppercase">
-              Tu IT, en un solo equipo
-            </h3>
-            <ol className="mt-6 space-y-6 sm:mt-7 sm:space-y-7">
-              {layers.map(({ title, description, icon: Icon }) => (
-                <li className="grid min-w-0 grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4" key={title}>
-                  <span className="row-span-2 flex size-11 items-center justify-center rounded-xl border border-corporate-accent-soft/25 bg-corporate-accent/15 text-corporate-accent-soft" aria-hidden="true">
-                    <Icon size={21} strokeWidth={2} />
-                  </span>
-                  <h4 className="font-display text-sm font-bold tracking-[0.08em] text-white uppercase sm:text-base">{title}</h4>
-                  <p className="mt-1 text-sm leading-6 text-slate-300">{description}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-7 flex items-center gap-2.5 text-sm font-semibold text-slate-100">
-              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-corporate-accent/20 text-corporate-accent-soft" aria-hidden="true">
-                <Check size={12} strokeWidth={3} />
-              </span>
-              Una sola gestión técnica
-            </div>
-          </div>
+          <ul className="mt-8 grid auto-rows-fr list-none gap-5 md:grid-cols-3 lg:mt-10 lg:gap-6">
+            {layers.map(({ title, description, icon: Icon }) => (
+              <li className="flex h-full min-w-0 flex-col items-center rounded-2xl border border-[#176B70]/20 bg-white p-6 text-center shadow-sm shadow-[#0B2B35]/5 sm:p-7" key={title}>
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#EAF4F3] text-[#176B70]" aria-hidden="true">
+                  <Icon size={25} strokeWidth={1.75} />
+                </span>
+                <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.025em] text-[#0B2B35]">{title}</h3>
+                <p className="mt-2 max-w-xs text-base leading-7 text-slate-600 text-balance">{description}</p>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="mt-6 flex list-none flex-col gap-4 rounded-2xl bg-[#0B2B35] p-5 text-white sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-8 sm:p-6 lg:mt-8">
+            {benefits.map((benefit) => (
+              <li className="flex min-w-0 items-center gap-3 text-sm leading-6 font-bold" key={benefit}>
+                <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#176B70] text-white" aria-hidden="true">
+                  <Check size={13} strokeWidth={2.5} />
+                </span>
+                {benefit}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       <CorporateConnectivitySection />

@@ -101,7 +101,7 @@ export async function saveEvent(
         fieldErrors: duplicateSlug ? { slug: "Este slug ya existe." } : undefined,
       };
     }
-    invalidatePublicContent("events");
+    await invalidatePublicContent("events");
 
     let cleanupFailed = false;
     if (uploadedImage && previousImage && !/^https?:\/\//.test(previousImage)) {
@@ -133,7 +133,7 @@ export async function updateEventStatus(form: FormData) {
       .select("slug")
       .maybeSingle();
     if (error || !data) redirect("/admin/events?error=permission");
-    invalidatePublicContent("events");
+    await invalidatePublicContent("events");
     refreshEventPaths(data.slug);
     redirect(`/admin/events?success=${status}`);
   } catch (error) {
@@ -154,7 +154,7 @@ export async function toggleEventFeatured(form: FormData) {
       .select("slug")
       .maybeSingle();
     if (error || !data) redirect("/admin/events?error=permission");
-    invalidatePublicContent("events");
+    await invalidatePublicContent("events");
     refreshEventPaths(data.slug);
     redirect(`/admin/events?success=${featured ? "featured" : "unfeatured"}`);
   } catch (error) {
@@ -180,7 +180,7 @@ export async function deleteEvent(form: FormData) {
       .select("id")
       .maybeSingle();
     if (error || !data) redirect("/admin/events?error=permission");
-    invalidatePublicContent("events");
+    await invalidatePublicContent("events");
 
     let cleanupFailed = false;
     if (item?.image_path && !/^https?:\/\//.test(item.image_path)) {

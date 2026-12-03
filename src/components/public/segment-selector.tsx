@@ -25,11 +25,11 @@ export function SegmentSelector({
         return (
           <Link
             aria-current={selected ? "page" : undefined}
-            className={`flex min-h-9 items-center rounded-full px-2.5 text-[0.6875rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-3.5 sm:text-xs ${
+            className={`flex min-h-9 items-center rounded-full px-2.5 text-[0.6875rem] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-3.5 sm:text-xs ${selected && item.value === "corporativo" ? "focus-visible:outline-[#68C5BF]" : "focus-visible:outline-white"} ${
               selected
                 ? item.value === "hogar"
                   ? "home-gradient text-[#031d19] shadow-sm"
-                  : "bg-corporate-accent text-white shadow-sm"
+                  : "bg-[#176B70] text-white ring-1 ring-inset ring-[#68C5BF]/40 shadow-[0_0_12px_rgba(23,107,112,0.35)] hover:bg-[#1A777C] hover:ring-[#68C5BF]/60"
                 : "text-slate-300 hover:bg-white/10 hover:text-white"
             }`}
             href={item.href}

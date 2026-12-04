@@ -17,9 +17,10 @@ type CorporateServiceExplorerProps = Readonly<{
   services: readonly ExplorerService[];
   imageSizes: string;
   contactHref: string;
+  reversed?: boolean;
 }>;
 
-export function CorporateServiceExplorer({ id, label, services, imageSizes, contactHref }: CorporateServiceExplorerProps) {
+export function CorporateServiceExplorer({ id, label, services, imageSizes, contactHref, reversed = false }: CorporateServiceExplorerProps) {
   const [view, setView] = useState<ExplorerView>({ activeIndex: 0, transitionId: 0 });
   const [imageStatus, setImageStatus] = useState<"ready" | "loading" | "error">("ready");
   const imageElement = useRef<HTMLImageElement | null>(null);
@@ -85,11 +86,16 @@ export function CorporateServiceExplorer({ id, label, services, imageSizes, cont
     }
     event.preventDefault();
     void selectService(next);
-    tabs.current[next]?.focus();
+    const nextTab = tabs.current[next];
+    nextTab?.focus();
+    // Keep the focused row below the taller photograph on stacked layouts.
+    if (services.length <= 6 && window.matchMedia("(max-width: 1023px)").matches) {
+      nextTab?.scrollIntoView({ block: "end", behavior: "instant" });
+    }
   }
 
   return (
-    <div className={styles.layout}>
+    <div className={[styles.layout, reversed ? styles.reversed : "", services.length <= 6 ? styles.compact : ""].filter(Boolean).join(" ")}>
       <div aria-label={label} aria-orientation="vertical" className={styles.tabs} role="tablist">
         {services.map((service, index) => {
           const selected = active.slug === service.slug;

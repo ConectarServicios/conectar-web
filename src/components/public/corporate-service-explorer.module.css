@@ -26,6 +26,9 @@
   background-size: cover;
 }
 
+/* Six- and four-service catalogs keep the original photograph proportions. */
+.compact .visual { aspect-ratio: 16 / 9; }
+
 .image { object-fit: cover; }
 
 /* The last decoded image remains behind this short reveal, so no blank frame appears. */
@@ -184,6 +187,11 @@
   .tab { scroll-margin-top: 28rem; }
 }
 
+/* On short landscape screens the full photograph must scroll with the page. */
+@media (max-width: 1023px) and (min-aspect-ratio: 1 / 1) {
+  .compact .panel { position: static; }
+}
+
 @media (min-width: 64rem) {
   .layout {
     display: grid;
@@ -193,11 +201,22 @@
     margin-top: 2.5rem;
   }
 
+  .reversed { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+  .reversed .tabs { order: 1; }
+  .reversed .panel { order: 2; }
+
   .visual {
     flex: 1;
     min-height: 12rem;
     aspect-ratio: auto;
   }
+
+  /* Preserve the image ratio instead of filling the remaining panel height. */
+  .compact .visual { flex: none; min-height: 0; }
+
+  /* Center each shorter list as a block; rows retain the connectivity minimum. */
+  .compact .tabs { align-self: center; }
+  .compact .tab { flex: none; }
 
   .content { padding: 0 1.75rem 1.75rem; }
   .title { font-size: 1.75rem; }

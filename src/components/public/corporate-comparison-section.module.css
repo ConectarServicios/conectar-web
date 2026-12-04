@@ -1,0 +1,87 @@
+.frame {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--corporate-border);
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 10px 24px -20px color-mix(in srgb, var(--corporate-night) 28%, transparent);
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--corporate-deep);
+  outline-offset: 4px;
+}
+
+.table {
+  width: 100%;
+  min-width: 36rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+
+.topicColumn { width: 22%; }
+.traditionalColumn { width: 30%; }
+.conectarColumn { width: 48%; }
+
+.table th,
+.table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--corporate-border);
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.table th {
+  color: var(--corporate-night);
+  font-weight: 600;
+}
+
+.table thead th {
+  background: color-mix(in srgb, var(--corporate-night) 6%, var(--corporate-white));
+}
+
+.table tbody th,
+.table tbody td { background: white; }
+
+.table td {
+  color: color-mix(in srgb, var(--corporate-night) 72%, var(--corporate-white));
+}
+
+.table .conectar {
+  border-bottom-color: color-mix(in srgb, var(--corporate-sky) 18%, var(--corporate-night));
+  background: var(--corporate-night);
+  color: var(--corporate-white);
+}
+
+.table thead .conectar { color: var(--corporate-cyan); }
+.table tbody tr:last-child > * { border-bottom: 0; }
+
+.value {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1875rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--corporate-cyan);
+}
+
+@media (min-width: 64rem) {
+  .frame { margin-top: 2.5rem; }
+  .table th,
+  .table td { padding-inline: 1.5rem; }
+}

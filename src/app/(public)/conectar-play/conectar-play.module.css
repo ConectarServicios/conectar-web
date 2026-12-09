@@ -1,0 +1,213 @@
+.heading {
+  color: #071c31;
+  font-size: clamp(1.875rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+.accent {
+  background-image: var(--gradient-home);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* Preserve the brand gradient with contrast on the blue-gray surfaces. */
+  filter: brightness(.64);
+}
+.hero .accent { filter: none; }
+.intro {
+  max-width: 52rem;
+  margin-top: 1.25rem;
+  color: #475569;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.benefits {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+.benefits > li {
+  min-width: 0;
+  padding-inline: 1rem;
+}
+.benefits svg { margin-inline: auto; color: #315c88; }
+.benefits h3 {
+  margin-top: .875rem;
+  color: #071c31;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.benefits p {
+  margin-top: .625rem;
+  color: #475569;
+  font-size: .875rem;
+  line-height: 1.75;
+}
+.devices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.devices li { min-width: 0; }
+.devices svg { color: #315c88; }
+.devices p {
+  max-width: 13rem;
+  margin-top: .875rem;
+  color: #102337;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.conditions {
+  max-width: 60rem;
+  margin-top: 2rem;
+  color: #475569;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: .875rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #cbd8e4;
+  border-radius: 1rem;
+  background: #e3ebf2;
+  color: #102337;
+  line-height: 1.75;
+}
+.notice svg { flex-shrink: 0; margin-top: .2rem; color: #315c88; }
+.stickSection {
+  scroll-margin-top: 6rem;
+  padding-block: 3rem;
+  background: #e3ebf2;
+}
+.stickIntro {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+.stickImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 1.5rem;
+}
+.requirements { margin-top: .875rem; color: #475569; line-height: 1.75; }
+.customerCondition {
+  margin-top: 1rem;
+  color: #102337;
+  font-weight: 700;
+  line-height: 1.75;
+}
+.stickOptions { margin-top: 2.5rem; }
+.optionsHeading {
+  color: #071c31;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.optionsGrid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.option {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid #cbd8e4;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 4px 12px rgb(30 50 80 / 3%);
+}
+.optionHeader {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #d7e4f2;
+  color: #315c88;
+}
+.optionHeader svg { flex-shrink: 0; }
+.optionHeader h4 { color: #102337; font-size: 1.25rem; font-weight: 700; }
+.rentalPrices {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.rentalPrices > div + div {
+  padding-top: 1rem;
+  border-top: 1px solid #d7e4f2;
+}
+.purchasePrice { margin-top: 1.25rem; }
+.optionLabel { color: #315c88; font-size: .875rem; font-weight: 700; line-height: 1.6; }
+.optionPrice {
+  margin-top: .5rem;
+  color: #102337;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.period { margin-top: .375rem; color: #475569; font-size: .875rem; line-height: 1.6; }
+.loanNote {
+  margin-top: 1.25rem;
+  padding: .875rem 1rem;
+  border-radius: .75rem;
+  background: #eaf2fa;
+  color: #24476d;
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.faqList { max-width: 64rem; margin-top: 2rem; }
+.faqItem { border-top: 1px solid #d7e4f2; }
+.faqItem:last-child { border-bottom: 1px solid #d7e4f2; }
+.question {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.25rem;
+  border-radius: .25rem;
+  color: #102337;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+  list-style: none;
+}
+.question::-webkit-details-marker { display: none; }
+.question:focus-visible { outline: 2px solid #315c88; outline-offset: 4px; }
+.faqIcon { flex-shrink: 0; padding-top: .125rem; color: #315c88; }
+.faqItem[open] .question { color: #315c88; }
+.faqItem[open] .faqIcon { color: var(--color-home-accent-strong); }
+.answer { padding-bottom: 1.25rem; color: #475569; line-height: 1.8; white-space: pre-line; }
+@media (min-width: 25rem) {
+  .rentalPrices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rentalPrices > div + div { padding-top: 0; padding-left: 1rem; border-top: 0; border-left: 1px solid #d7e4f2; }
+}
+@media (min-width: 40rem) {
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .devices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stickSection { padding-block: 4rem; }
+  .option { padding: 1.5rem; }
+}
+@media (min-width: 48rem) {
+  .optionsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .benefits > li + li { border-left: 1px solid #b9cce0; }
+  .devices { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stickIntro { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (forced-colors: active) {
+  .accent { background: none; color: CanvasText; filter: none; }
+}

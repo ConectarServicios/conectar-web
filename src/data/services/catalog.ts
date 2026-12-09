@@ -63,6 +63,7 @@ export const serviceCatalog = [
   },
   {
     slug: "internet-corporativo",
+    image: "/images/corporativo/conectividad/internet-corporativo.webp",
     title: "Internet corporativo",
     shortDescription:
       "Conectividad empresarial con soporte local y soluciones adaptadas a cada operación.",
@@ -78,6 +79,7 @@ export const serviceCatalog = [
   },
   {
     slug: "internet-simetrico",
+    image: "/images/corporativo/conectividad/internet-simetrico.webp",
     title: "Internet simétrico",
     shortDescription:
       "Misma velocidad de subida y bajada para aplicaciones críticas, servidores, videollamadas y nube.",
@@ -93,6 +95,7 @@ export const serviceCatalog = [
   },
   {
     slug: "telefonia-ip",
+    image: "/images/corporativo/conectividad/telefonia-ip.webp",
     title: "Telefonía IP",
     shortDescription:
       "Soluciones de telefonía sobre IP para centralizar y modernizar las comunicaciones de tu empresa.",
@@ -108,6 +111,7 @@ export const serviceCatalog = [
   },
   {
     slug: "interconexion-sucursales",
+    image: "/images/corporativo/conectividad/interconexion-sucursales.webp",
     title: "Interconexión de sucursales",
     shortDescription:
       "Conectamos oficinas, plantas y sucursales para que trabajen sobre una misma infraestructura.",
@@ -123,6 +127,7 @@ export const serviceCatalog = [
   },
   {
     slug: "enlaces-punto-a-punto",
+    image: "/images/corporativo/conectividad/enlaces-punto-a-punto.webp",
     title: "Enlaces punto a punto",
     shortDescription:
       "Enlaces dedicados para conectar ubicaciones con comunicación directa y estable.",
@@ -138,6 +143,7 @@ export const serviceCatalog = [
   },
   {
     slug: "redes-cableado-estructurado",
+    image: "/images/corporativo/conectividad/cableado-estructurado.webp",
     title: "Redes y cableado estructurado",
     shortDescription:
       "Diseño, instalación y organización de redes de datos para oficinas, industrias y comercios.",
@@ -153,6 +159,7 @@ export const serviceCatalog = [
   },
   {
     slug: "wifi-empresarial",
+    image: "/images/corporativo/conectividad/wifi-empresarial.webp",
     title: "WiFi empresarial",
     shortDescription:
       "Cobertura inalámbrica profesional, segmentación y administración para empleados, clientes y dispositivos.",
@@ -168,6 +175,7 @@ export const serviceCatalog = [
   },
   {
     slug: "redes-opticas-ftth",
+    image: "/images/corporativo/conectividad/redes-opticas.webp",
     title: "Redes ópticas / FTTH",
     shortDescription:
       "Diseño e implementación de redes de fibra óptica adaptadas a proyectos corporativos y urbanizaciones.",
@@ -183,6 +191,7 @@ export const serviceCatalog = [
   },
   {
     slug: "medicion-certificacion",
+    image: "/images/corporativo/conectividad/medicion-certificacion.webp",
     title: "Medición y certificación",
     shortDescription:
       "Medición, diagnóstico y certificación de cableado y enlaces para garantizar el rendimiento de la red.",
@@ -198,6 +207,7 @@ export const serviceCatalog = [
   },
   {
     slug: "conectar-cloud",
+    image: "/images/corporativo/infraestructura/conectarcloud.webp",
     title: "ConectarCloud — Nube privada",
     shortDescription:
       "Archivos y colaboración en la nube, alojados en infraestructura propia en Argentina, con control total de tus datos.",
@@ -213,6 +223,7 @@ export const serviceCatalog = [
   },
   {
     slug: "vps-servidores-virtuales",
+    image: "/images/corporativo/infraestructura/vps-servidores-virtuales.webp",
     title: "VPS y servidores virtuales",
     shortDescription:
       "Recursos de servidor virtual adaptables, con la potencia que tu operación necesita.",
@@ -228,6 +239,7 @@ export const serviceCatalog = [
   },
   {
     slug: "servidores-administrados",
+    image: "/images/corporativo/infraestructura/servidores-administrados.webp",
     title: "Servidores administrados",
     shortDescription:
       "Linux, Windows Server y contenedores LXC: despliegue, actualización, monitoreo y soporte.",
@@ -243,6 +255,7 @@ export const serviceCatalog = [
   },
   {
     slug: "storage-backup",
+    image: "/images/corporativo/infraestructura/storage-backup.webp",
     title: "Storage y backup",
     shortDescription:
       "Almacenamiento y respaldo gestionado de servidores y VMs, con restauración probada.",
@@ -258,6 +271,7 @@ export const serviceCatalog = [
   },
   {
     slug: "housing",
+    image: "/images/corporativo/infraestructura/housing.webp",
     title: "Housing",
     shortDescription:
       "Espacio e infraestructura para alojar tu equipamiento en nuestro data center.",
@@ -273,6 +287,7 @@ export const serviceCatalog = [
   },
   {
     slug: "dominios-dns-correo",
+    image: "/images/corporativo/infraestructura/dominios-dns-correo.webp",
     title: "Dominios, DNS y correo",
     shortDescription:
       "Administración de dominios, DNS primario/secundario, correo con dominio y mail para campañas.",
@@ -288,6 +303,7 @@ export const serviceCatalog = [
   },
   {
     slug: "monitoreo-seguridad-24-7",
+    image: "/images/corporativo/seguridad/monitoreo-seguridad.webp",
     title: "Monitoreo de seguridad 24/7",
     shortDescription:
       "Detección de amenazas y respuesta a incidentes con monitoreo continuo de tu infraestructura.",
@@ -303,6 +319,7 @@ export const serviceCatalog = [
   },
   {
     slug: "firewall-gestionado",
+    image: "/images/corporativo/seguridad/firewall-gestionado.webp",
     title: "Firewall gestionado",
     shortDescription:
       "Firewall perimetral administrado: reglas, segmentación, filtrado y reportes de tráfico.",
@@ -318,6 +335,7 @@ export const serviceCatalog = [
   },
   {
     slug: "vpn-corporativa",
+    image: "/images/corporativo/seguridad/vpn-corporativa.webp",
     title: "VPN corporativa",
     shortDescription:
       "Acceso remoto seguro a tu red y servidores para equipos y sucursales, cifrado extremo a extremo.",
@@ -333,6 +351,7 @@ export const serviceCatalog = [
   },
   {
     slug: "soluciones-a-medida",
+    image: "/images/corporativo/seguridad/soluciones-a-medida.webp",
     title: "Soluciones a medida",
     shortDescription:
       "Desarrollo de software e integraciones adaptadas a los procesos de tu organización.",

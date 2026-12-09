@@ -1,0 +1,149 @@
+.section {
+  scroll-margin-top: 6rem;
+  background: #f7f9fc;
+  padding-block: 4rem;
+  color: var(--color-brand-navy);
+}
+.introduction {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+.introduction h2,
+.plans > h3 {
+  color: var(--color-brand-navy-deep);
+}
+.accent {
+  background-image: var(--gradient-home);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* Keep the existing gradient legible on the light background. */
+  filter: brightness(.72);
+}
+.description {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: #475569;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.action {
+  padding: calc(.75rem - 1px) calc(1.5rem - 1px);
+  width: 100%;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+.image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.image img {
+  object-fit: cover;
+}
+.benefits {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-block: 1.75rem;
+  border-block: 1px solid #d7e4f2;
+  text-align: center;
+}
+.benefits > li {
+  min-width: 0;
+  padding-inline: 1rem;
+}
+.benefitIcon {
+  margin-inline: auto;
+  color: var(--color-home-accent-strong);
+}
+.plans {
+  margin-top: 2.5rem;
+}
+.plans > h3 {
+  font-size: clamp(1.875rem, 8vw, 3rem);
+}
+.plansGrid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.stick {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: #e3ebf2;
+  box-shadow: inset 0 0 0 1px #cbd8e4;
+  color: #102337;
+}
+.stickImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 1rem;
+}
+.stick .accent {
+  filter: brightness(.68);
+}
+.stickEyebrow {
+  color: #b76132;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.stickDescription {
+  margin-top: .75rem;
+  color: #475569;
+  line-height: 1.75;
+}
+.stickRequirements {
+  margin-top: .5rem;
+  color: #475569;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.stickAction {
+  padding: calc(.75rem - 1px) calc(1.5rem - 1px);
+  margin-top: 1.25rem;
+  width: 100%;
+  text-align: center;
+}
+.action:focus-visible,
+.stickAction:focus-visible {
+  outline: 2px solid var(--color-home-accent-strong);
+  outline-offset: 4px;
+}
+.stickAction:focus-visible {
+  outline-color: #315c88;
+}
+@media (min-width: 40rem) {
+  .action { width: fit-content; }
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 48rem) {
+  .plansGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stick { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+  .stickAction { width: fit-content; }
+}
+@media (min-width: 64rem) {
+  .section { padding-block: 5rem; }
+  .introduction { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .benefits > li + li { border-left: 1px solid #d7e4f2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action,
+  .stickAction { transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .accent { background: none; color: CanvasText; filter: none; }
+}

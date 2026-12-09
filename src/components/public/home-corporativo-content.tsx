@@ -6,7 +6,6 @@ import { CorporateInfrastructureSection } from "@/components/public/corporate-in
 import { CorporateProcessSection } from "@/components/public/corporate-process-section";
 import { CorporateSecuritySection } from "@/components/public/corporate-security-section";
 import { CorporateSectorsSection } from "@/components/public/corporate-sectors-section";
-import { CorporateTrustSection } from "@/components/public/corporate-trust-section";
 import styles from "./corporate-ecosystem.module.css";
 
 const benefits = [
@@ -112,7 +111,6 @@ export function HomeCorporativoContent() {
       <CorporateComparisonSection />
       <CorporateProcessSection />
       <CorporateSectorsSection />
-      <CorporateTrustSection />
     </>
   );
 }

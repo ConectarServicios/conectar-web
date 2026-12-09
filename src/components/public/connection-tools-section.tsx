@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ExternalLink, Gauge, Timer } from "lucide-react";
 
 import { CoverageSection } from "@/components/public/coverage-section";
+import homeStyles from "./conectar-play-home-section.module.css";
 
 // Reemplazar por el Speedtest propio de Conectar cuando esté disponible.
 const SPEEDTEST_URL = "https://www.speedtest.net/es";
@@ -10,9 +11,12 @@ export function ConnectionToolsSection({ whatsapp }: Readonly<{ whatsapp: string
     <section className="scroll-mt-24 bg-white py-14 sm:py-18" aria-labelledby="connection-tools-title" id="cobertura">
       <div className="public-container">
         <div className="max-w-3xl">
-          <p className="public-eyebrow" data-home-eyebrow="informational">Herramientas para tu conexión</p>
-          <h2 className="public-heading mt-3" id="connection-tools-title">Todo lo que necesitás para estar conectado</h2>
-          <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">Consultá la disponibilidad de fibra óptica en tu domicilio y comprobá la velocidad de tu conexión.</p>
+          <p className="public-eyebrow">Herramientas para tu conexión</p>
+          <h2 className="public-heading mt-3" id="connection-tools-title">
+            <span className="block text-brand-navy-deep">Tu conexión.</span>
+            <span className={`block ${homeStyles.accent}`}>Siempre bajo control.</span>
+          </h2>
+          <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">Descubrí si nuestra fibra óptica llega a tu domicilio y comprobá el rendimiento de tu conexión.</p>
         </div>
 
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-2">

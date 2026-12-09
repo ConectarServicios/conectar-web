@@ -1,6 +1,7 @@
 import { serviceCatalog } from "@/data/services/catalog";
 import { serviceGroups } from "@/data/services/groups";
 import type {
+  CorporateExplorerService,
   ServiceDefinition,
   ServiceGroup,
   ServiceGroupDefinition,
@@ -108,4 +109,12 @@ const validGroups = new Set(serviceGroups.map(({ slug }) => slug));
 
 if (serviceCatalog.some(({ group }) => !validGroups.has(group))) {
   throw new Error("El catálogo contiene servicios asignados a grupos inexistentes.");
+}
+
+/** Public explorer payload shared by Corporativo and the services catalog. */
+export function getCorporateExplorerServicesByGroup(group: ServiceGroup): readonly CorporateExplorerService[] {
+  return getCorporateServicesByGroup(group).map(({ slug, title, shortDescription, icon, image }) => {
+    if (!image) throw new Error("Falta la imagen del servicio corporativo: " + slug);
+    return { slug, title, shortDescription, icon, image };
+  });
 }

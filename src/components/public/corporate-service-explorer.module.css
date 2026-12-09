@@ -237,3 +237,14 @@
   .tab[aria-selected="true"] { outline: 2px solid Highlight; }
   .tab[aria-selected="true"]::before { background: Highlight; }
 }
+
+/* The central catalog shows four existing mobile rows without stretching shorter groups. */
+@media (max-width: 1023px) {
+  .catalog .tabs {
+    max-height: calc(4 * 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  .catalog .tab { scroll-margin-block: 0.5rem; }
+}

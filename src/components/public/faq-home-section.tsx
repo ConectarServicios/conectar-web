@@ -8,7 +8,7 @@ export function FaqHomeSection({ items }: Readonly<{ items: FaqItem[] }>) {
     <section className="border-t border-[#D7E4F2] bg-[#F7F9FC] py-16 sm:py-20 lg:py-24">
       <div className="public-container grid gap-9 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-home-accent-strong sm:text-sm">
+          <p className="public-eyebrow text-xs font-black uppercase tracking-[0.2em] sm:text-sm">
             Preguntas frecuentes
           </p>
           <h2 className="public-heading mt-3 text-[#071C31]">¿Tenés alguna duda?</h2>

@@ -1,16 +1,8 @@
 import { CorporateServiceExplorer } from "@/components/public/corporate-service-explorer";
 import titleStyles from "@/components/public/corporate-ecosystem.module.css";
-import { getCorporateServicesByGroup } from "@/data/services/queries";
+import { getCorporateExplorerServicesByGroup } from "@/data/services/queries";
 
-const services = getCorporateServicesByGroup("seguridad-gestionada");
-
-// Definitive image associated with each catalog service.
-const serviceImages: Record<string, string> = {
-  "monitoreo-seguridad-24-7": "/images/corporativo/seguridad/monitoreo-seguridad.webp",
-  "firewall-gestionado": "/images/corporativo/seguridad/firewall-gestionado.webp",
-  "vpn-corporativa": "/images/corporativo/seguridad/vpn-corporativa.webp",
-  "soluciones-a-medida": "/images/corporativo/seguridad/soluciones-a-medida.webp",
-};
+const services = getCorporateExplorerServicesByGroup("seguridad-gestionada");
 
 export function CorporateSecuritySection() {
   return (
@@ -36,10 +28,7 @@ export function CorporateSecuritySection() {
           id="corporate-security"
           imageSizes="(min-width: 1280px) 530px, (min-width: 1024px) 45vw, 100vw"
           label="Servicios de seguridad gestionada"
-          services={services.map(({ slug, title, shortDescription, icon }) => ({
-            slug, title, shortDescription, icon,
-            image: serviceImages[slug],
-          }))}
+          services={services}
         />
       </div>
     </section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import homeStyles from "./conectar-play-home-section.module.css";
 import { NewsCard } from "@/components/public/news-card";
 import type { NewsItem } from "@/types/news";
 
@@ -12,7 +13,7 @@ export function NewsHomeSection({
     <section className="bg-[#F7F9FC] py-16 sm:py-20">
       <div className="public-container">
         <p className="public-eyebrow">Actualidad</p>
-        <h2 className="public-heading mt-3 text-[#071C31]">Novedades</h2>
+        <h2 className="public-heading mt-3 text-[#071C31]"><span className={homeStyles.accent}>Novedades</span></h2>
         <p className="mt-3 text-lg text-slate-600">Noticias y comunicados de Conectar Servicios.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.slice(0, 3).map((item) => (

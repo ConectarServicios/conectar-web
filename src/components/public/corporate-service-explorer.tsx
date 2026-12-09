@@ -5,10 +5,10 @@ import Image, { getImageProps } from "next/image";
 import { ArrowRight } from "lucide-react";
 
 import { ServiceCatalogIcon } from "@/components/public/service-catalog-icon";
-import type { ServiceDefinition } from "@/data/services/types";
+import type { CorporateExplorerService } from "@/data/services/types";
 import styles from "./corporate-service-explorer.module.css";
 
-type ExplorerService = Pick<ServiceDefinition, "slug" | "title" | "shortDescription" | "icon"> & { image: string };
+type ExplorerService = CorporateExplorerService;
 type ExplorerView = { activeIndex: number; transitionId: number; previousImage?: string };
 
 type CorporateServiceExplorerProps = Readonly<{
@@ -18,15 +18,17 @@ type CorporateServiceExplorerProps = Readonly<{
   imageSizes: string;
   contactHref: string;
   reversed?: boolean;
+  variant?: "section" | "catalog";
 }>;
 
-export function CorporateServiceExplorer({ id, label, services, imageSizes, contactHref, reversed = false }: CorporateServiceExplorerProps) {
+export function CorporateServiceExplorer({ id, label, services, imageSizes, contactHref, reversed = false, variant = "section" }: CorporateServiceExplorerProps) {
   const [view, setView] = useState<ExplorerView>({ activeIndex: 0, transitionId: 0 });
   const [imageStatus, setImageStatus] = useState<"ready" | "loading" | "error">("ready");
   const imageElement = useRef<HTMLImageElement | null>(null);
   const pendingImage = useRef<HTMLImageElement | null>(null);
   const request = useRef(0);
   const activeIndex = view.activeIndex;
+  const compact = variant === "catalog" || services.length <= 6;
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = services[activeIndex] ?? services[0];
 
@@ -89,13 +91,13 @@ export function CorporateServiceExplorer({ id, label, services, imageSizes, cont
     const nextTab = tabs.current[next];
     nextTab?.focus();
     // Keep the focused row below the taller photograph on stacked layouts.
-    if (services.length <= 6 && window.matchMedia("(max-width: 1023px)").matches) {
+    if (compact && window.matchMedia("(max-width: 1023px)").matches) {
       nextTab?.scrollIntoView({ block: "end", behavior: "instant" });
     }
   }
 
   return (
-    <div className={[styles.layout, reversed ? styles.reversed : "", services.length <= 6 ? styles.compact : ""].filter(Boolean).join(" ")}>
+    <div className={[styles.layout, reversed ? styles.reversed : "", compact ? styles.compact : "", variant === "catalog" ? styles.catalog : ""].filter(Boolean).join(" ")}>
       <div aria-label={label} aria-orientation="vertical" className={styles.tabs} role="tablist">
         {services.map((service, index) => {
           const selected = active.slug === service.slug;

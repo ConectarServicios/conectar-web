@@ -41,7 +41,7 @@ export function ContactSection({ contact, unavailable, homeCorporativo = false, 
     <section className={`scroll-mt-24 ${isHome ? "bg-[#EAF2FA] py-16 sm:py-20" : dark ? "bg-[#06182c] py-14 text-white sm:py-18" : "border-t border-slate-200 bg-slate-50 py-16 sm:py-20"}`} id="contacto" aria-labelledby="contact-title" data-contact-variant={variant}>
       <div className="public-container min-w-0">
         <div className="min-w-0 max-w-3xl">
-          <p className={accent}>Contacto</p>
+          <p className={isHome ? "public-eyebrow text-xs font-black tracking-[0.18em] uppercase" : accent}>Contacto</p>
           <h2 className={`mt-3 text-3xl font-black tracking-tight text-balance sm:text-5xl ${heading}`} id="contact-title">¿Necesitás ayuda o querés contratar?</h2>
           <p className={`mt-4 max-w-2xl text-base leading-7 sm:text-lg ${muted}`}>Te atendemos de forma directa, con la cercanía de siempre.</p>
         </div>

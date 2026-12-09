@@ -1,18 +1,8 @@
 import { CorporateServiceExplorer } from "@/components/public/corporate-service-explorer";
 import titleStyles from "@/components/public/corporate-ecosystem.module.css";
-import { getCorporateServicesByGroup } from "@/data/services/queries";
+import { getCorporateExplorerServicesByGroup } from "@/data/services/queries";
 
-const services = getCorporateServicesByGroup("infraestructura");
-
-// Definitive image associated with each catalog service.
-const serviceImages: Record<string, string> = {
-  "conectar-cloud": "/images/corporativo/infraestructura/conectarcloud.webp",
-  "vps-servidores-virtuales": "/images/corporativo/infraestructura/vps-servidores-virtuales.webp",
-  "servidores-administrados": "/images/corporativo/infraestructura/servidores-administrados.webp",
-  "storage-backup": "/images/corporativo/infraestructura/storage-backup.webp",
-  housing: "/images/corporativo/infraestructura/housing.webp",
-  "dominios-dns-correo": "/images/corporativo/infraestructura/dominios-dns-correo.webp",
-};
+const services = getCorporateExplorerServicesByGroup("infraestructura");
 
 export function CorporateInfrastructureSection() {
   return (
@@ -39,10 +29,7 @@ export function CorporateInfrastructureSection() {
           imageSizes="(min-width: 1280px) 530px, (min-width: 1024px) 45vw, 100vw"
           label="Servicios de infraestructura"
           reversed
-          services={services.map(({ slug, title, shortDescription, icon }) => ({
-            slug, title, shortDescription, icon,
-            image: serviceImages[slug],
-          }))}
+          services={services}
         />
       </div>
     </section>

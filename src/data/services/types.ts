@@ -56,6 +56,7 @@ export type ServiceDefinition = {
   segments: readonly ServiceSegment[];
   group: ServiceGroup;
   icon: ServiceIcon;
+  image?: string;
   order: number;
   showOnHomeHogar: boolean;
   showOnHomeCorporativo: boolean;
@@ -66,3 +67,5 @@ export type ServiceDefinition = {
   hasDetailPage: boolean;
   detail?: ServiceDetail;
 };
+
+export type CorporateExplorerService = Pick<ServiceDefinition, "slug" | "title" | "shortDescription" | "icon"> & { image: string };

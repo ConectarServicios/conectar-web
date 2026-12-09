@@ -1,0 +1,141 @@
+.headingLead {
+  display: block;
+  color: var(--color-brand-navy-deep);
+}
+.headingAccent {
+  display: block;
+  background-image: var(--gradient-home);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: brightness(.72);
+}
+.card {
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  row-gap: 0;
+}
+.priceBlock {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  padding-top: 1rem;
+  padding-bottom: .75rem;
+}
+.installation {
+  margin-top: 1.5rem;
+  border: 1px solid #b9cce0;
+  border-radius: 1.5rem;
+  background: white;
+  padding: 1.25rem;
+  color: var(--color-brand-navy);
+}
+.installationColumns {
+  display: grid;
+  align-items: center;
+  gap: 1.25rem;
+}
+.installationColumns > div + div {
+  border-top: 1px solid #d7e4f2;
+  padding-top: 1.25rem;
+}
+.installationIntro {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+}
+.installationIntro svg {
+  flex-shrink: 0;
+  color: var(--color-home-accent-strong);
+}
+.installationLabel {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.installationIntro h3 {
+  margin-top: .5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.paymentLabel {
+  display: flex;
+  min-height: 1.5rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  color: #475569;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.installmentCount {
+  color: var(--color-home-accent-strong);
+  font-weight: 800;
+}
+.installationAmount {
+  margin-top: .5rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.paymentPeriod {
+  margin-top: .375rem;
+  color: #475569;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.installationNote {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid #d7e4f2;
+  padding-top: 1.25rem;
+  color: #475569;
+  font-size: .875rem;
+  line-height: 1.75;
+}
+.installationNote svg {
+  flex-shrink: 0;
+  margin-top: .125rem;
+  color: var(--color-brand-navy);
+}
+@media (min-width: 40rem) {
+  .installation { padding: 1.5rem; }
+}
+@media (min-width: 48rem) {
+  .carousel { row-gap: 0; }
+  .item {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .item:nth-child(n + 3) { margin-top: 1.5rem; }
+  .card {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+  .twoColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .threeColumns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .installationColumns > div + div {
+    border-top: 0;
+    border-left: 1px solid #d7e4f2;
+    padding-top: 0;
+    padding-left: 1.5rem;
+  }
+}
+@media (min-width: 80rem) {
+  .item:nth-child(-n + 4) { margin-top: 0; }
+}
+@media (forced-colors: active) {
+  .headingAccent {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+}

@@ -1,12 +1,11 @@
-import { Gauge, Globe2, MapPin, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, Gauge, Globe2, MapPin, MonitorSmartphone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ConectarPlayPlans } from "@/components/public/conectar-play-plans";
-import type {
-  ConectarPlayPlan,
-  ConectarPlaySettings,
-} from "@/types/conectar-play";
+import type { ConectarPlayPlan, ConectarPlaySettings } from "@/types/conectar-play";
+import styles from "./conectar-play-home-section.module.css";
 
 export function ConectarPlayHomeSection({
   settings,
@@ -20,100 +19,71 @@ export function ConectarPlayHomeSection({
   if (!settings && plans.length === 0 && !unavailable) return null;
 
   return (
-    <section
-      className="scroll-mt-24 overflow-hidden bg-[linear-gradient(135deg,#EAF2FA_0%,#D7E4F2_100%)] py-16 sm:py-20"
-      id="conectar-play"
-      aria-labelledby="home-play-title"
-    >
+    <section className={styles.section} id="conectar-play" aria-labelledby="home-play-title">
       <div className="public-container">
-        <div className="max-w-4xl">
+        <div className={styles.introduction}>
           <div className="min-w-0">
             <p className="public-eyebrow">Conectar Play</p>
             <h2 className="public-heading mt-3" id="home-play-title">
-              {settings?.channel_count
-                ? `Más de ${settings.channel_count} canales, sin esperas`
-                : "Más entretenimiento, sin esperas"}
+              {settings?.channel_count ? `Más de ${settings.channel_count} canales.` : "Más entretenimiento."}{" "}
+              <span className={styles.accent}>Entretenimiento sin límites.</span>
             </h2>
             {settings?.short_description && (
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-                {settings.short_description}
-              </p>
+              <p className={styles.description}>{settings.short_description}</p>
             )}
-
-            <Link
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl home-gradient px-6 py-3 text-center font-extrabold text-[#03221b] transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-home-accent motion-reduce:transform-none sm:w-fit"
-              data-home-action="secondary"
-              href="/conectar-play"
-            >
-              Conocer Conectar Play
+            <Link className={`public-button-primary ${styles.action}`} data-home-action="secondary" href="/conectar-play">
+              Conocer Conectar Play <ArrowRight aria-hidden="true" size={18} />
             </Link>
+          </div>
+          <div className={styles.image}>
+            <Image
+              src="/images/hogar/servicios/conectar-play.webp"
+              alt="Familia disfrutando de la televisión en el living de su hogar."
+              fill
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
+            />
           </div>
         </div>
 
         {settings && (
-          <ul
-            className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-            aria-label="Beneficios de Conectar Play"
-          >
-            <Benefit
-              description="Cambios de canal sin demoras."
-              icon={Gauge}
-              title="Zapping instantáneo"
-            />
-            <Benefit
-              description="Contenido nacional y señales de tu zona."
-              icon={MapPin}
-              title="Canales locales y regionales"
-            />
-            <Benefit
-              description="Usalo en varios equipos al mismo tiempo."
-              icon={MonitorSmartphone}
-              title={`Hasta ${settings.simultaneous_devices} dispositivos`}
-            />
-            <Benefit
-              description="Miralo también desde tu navegador."
-              icon={Globe2}
-              title="Acceso web"
-            />
+          <ul className={styles.benefits} aria-label="Beneficios de Conectar Play">
+            <Benefit description="Cambiá de canal sin demoras." icon={Gauge} title="Zapping instantáneo" />
+            <Benefit description="Contenido nacional y señales de tu zona." icon={MapPin} title="Canales locales y regionales" />
+            <Benefit description="Usalo en varios equipos al mismo tiempo." icon={MonitorSmartphone} title={`Hasta ${settings.simultaneous_devices} dispositivos`} />
+            <Benefit description="Miralo también desde tu navegador." icon={Globe2} title="Acceso web" />
           </ul>
         )}
 
         {plans.length > 0 && (
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <ConectarPlayPlans
-              className="contents"
-              plans={plans}
-              variant="home"
-            />
+          <div className={styles.plans}>
+            <p className="public-eyebrow">Elegí tu plan</p>
+            <h3 className="public-heading mt-3">Tu entretenimiento, <span className={styles.accent}>a tu manera.</span></h3>
+            <p className="mt-4 leading-7 text-slate-600">Opciones para disfrutar de Conectar Play.</p>
+            <ConectarPlayPlans className={styles.plansGrid} plans={plans} variant="home" />
           </div>
         )}
 
         {settings?.onn_enabled && (
-          <aside
-            className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#B9CCE0] bg-[#EDF3FA] px-5 py-4 sm:px-6 md:flex-row md:items-center md:justify-between"
-            aria-labelledby="home-play-stick-title"
-          >
-            <div className="max-w-2xl">
-              <p className="text-xs font-black tracking-[.16em] text-brand-navy uppercase">
-                Stick Conectar Play
-              </p>
-              <h3
-                className="mt-1.5 text-xl font-black text-brand-navy"
-                id="home-play-stick-title"
-              >
-                ¿Tu TV no es compatible?
+          <aside className={styles.stick} aria-labelledby="home-play-stick-title">
+            <Image
+              className={styles.stickImage}
+              src="/images/hogar/servicios/stick-onn.webp"
+              alt="Imagen ilustrativa del Stick onn. Google TV, con su control remoto y caja."
+              width={1280}
+              height={720}
+              sizes="(min-width: 1280px) 350px, (min-width: 768px) 28vw, 100vw"
+            />
+            <div className="min-w-0">
+              <p className={styles.stickEyebrow}>Stick Conectar Play</p>
+              <h3 className="mt-2 text-2xl font-bold" id="home-play-stick-title">
+                Convertí tu TV en una <span className={styles.accent}>Smart TV</span>.
               </h3>
-              <p className="mt-2 leading-7 text-slate-600">
-                También podés disfrutar Conectar Play con nuestro Stick.
-              </p>
+              <p className={styles.stickDescription}>Si tu televisor no es compatible, también podés disfrutar Conectar Play con nuestro Stick.</p>
+              <p className={styles.stickRequirements}>Requiere TV con entrada HDMI y conexión a Internet.</p>
+              <Link className={`public-button-primary ${styles.stickAction}`} data-home-action="secondary" href="/conectar-play#stick">
+                Ver opciones del Stick <ArrowRight aria-hidden="true" size={18} />
+              </Link>
             </div>
-
-            <Link
-              className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#6E95BC]/60 bg-[linear-gradient(135deg,#315C88_0%,#183A62_100%)] px-5 py-3 text-center text-sm font-bold text-white transition duration-150 hover:border-[#6E95BC] hover:brightness-105 motion-safe:hover:-translate-y-px motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-navy sm:w-fit md:self-auto"
-              href="/conectar-play#stick"
-            >
-              Ver opciones del Stick
-            </Link>
           </aside>
         )}
 
@@ -128,26 +98,12 @@ export function ConectarPlayHomeSection({
   );
 }
 
-function Benefit({
-  description,
-  icon: Icon,
-  title,
-}: {
-  description: string;
-  icon: LucideIcon;
-  title: string;
-}) {
+function Benefit({ description, icon: Icon, title }: { description: string; icon: LucideIcon; title: string }) {
   return (
-    <li className="min-w-0 rounded-2xl border border-[#B9CCE0] bg-white p-4 shadow-sm sm:p-5">
-      <span className="grid size-11 place-items-center rounded-xl bg-[#EDF3FA] text-[#315C88] ring-1 ring-[#B9CCE0]/60">
-        <Icon aria-hidden="true" className="size-5" strokeWidth={2} />
-      </span>
-      <h3 className="mt-3 text-base font-black leading-6 text-brand-navy-deep sm:min-h-12">
-        {title}
-      </h3>
-      <p className="mt-1.5 text-sm leading-6 text-slate-600">
-        {description}
-      </p>
+    <li>
+      <Icon aria-hidden="true" className={styles.benefitIcon} size={28} strokeWidth={1.75} />
+      <h3 className="mt-3 text-base leading-6 font-bold">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
     </li>
   );
 }

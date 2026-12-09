@@ -1,38 +1,33 @@
 import Image from "next/image";
-import Link from "next/link";
+import { House, Network, Wifi } from "lucide-react";
 
-import { MeshPricingSection } from "@/components/public/mesh-pricing-section";
-import { argentinaDateFormatter } from "@/lib/utils/news-dates";
+import { MeshOptionsLink, MeshPricingSection } from "@/components/public/mesh-pricing-section";
 import type { NewsItem } from "@/types/news";
+import styles from "./mesh-news-article.module.css";
 
 export function MeshNewsArticle({
   item,
   image,
 }: Readonly<{ item: NewsItem; image: string | null }>) {
+  const paragraphs = item.content.split(/\r?\n\s*\r?\n/).filter(paragraph => paragraph.trim());
+
   return (
-    <main>
+    <main data-public-page="power-mesh">
       <article>
-        <header className="bg-[#071C31] py-8 text-white sm:py-12">
+        <header className={styles.hero}>
           <div className="public-container">
-            <Link
-              className="inline-flex min-h-11 items-center rounded-sm text-sm font-bold text-[#D7E4F2] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D7E4F2] motion-reduce:transition-none"
-              href="/noticias"
-            >
-              ← Volver a Noticias
-            </Link>
-            <div className={image ? "mt-5 grid items-center gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10" : "mt-5 max-w-4xl"}>
+            <div className={image ? styles.heroGrid : styles.heroText}>
               <div className="min-w-0">
-                <p className="text-xs font-black tracking-[.18em] text-[#D7E4F2] uppercase">{item.category}</p>
-                <h1 className="mt-3 text-3xl leading-tight font-black tracking-tight text-balance sm:text-4xl">{item.title}</h1>
-                {item.published_at && (
-                  <time className="mt-4 block text-sm text-[#D7E4F2]" dateTime={item.published_at}>
-                    {argentinaDateFormatter.format(new Date(item.published_at))}
-                  </time>
-                )}
-                {item.excerpt && <p className="mt-4 max-w-2xl text-sm leading-6 text-[#D7E4F2] sm:text-base sm:leading-7">{item.excerpt}</p>}
+                <p className={styles.heroEyebrow}>WiFi Power Mesh</p>
+                <h1 className={styles.heroTitle}>
+                  Más cobertura.<br />
+                  <span className={styles.accent}>Mejor conexión en todo tu hogar.</span>
+                </h1>
+                <p className={styles.heroDescription}>Ampliá la cobertura de tu Wi-Fi y disfrutá de una conexión más estable en distintos ambientes de tu casa.</p>
+                <MeshOptionsLink />
               </div>
               {image && (
-                <div className="relative aspect-[16/9] min-w-0 overflow-hidden rounded-2xl border border-[#D7E4F2]/25 bg-[#315C88]/20 shadow-lg shadow-black/15">
+                <div className="relative aspect-[16/9] min-w-0 overflow-hidden rounded-2xl border border-[#D7E4F2]/25 bg-[#315C88]/20">
                   <Image
                     alt={`Portada de ${item.title}`}
                     className="object-cover"
@@ -46,9 +41,27 @@ export function MeshNewsArticle({
             </div>
           </div>
         </header>
-        <section className="bg-[#F7F9FC] py-10 sm:py-14">
-          <div className="public-container max-w-4xl whitespace-pre-wrap text-base leading-8 break-words text-slate-700 sm:text-lg">
-            {item.content}
+        <section className={styles.technology} aria-labelledby="mesh-technology-title">
+          <div className="public-container">
+            <p className={styles.eyebrow}>Tecnología Mesh</p>
+            <h2 className={styles.heading} id="mesh-technology-title">
+              Una sola red.<br /><span className={styles.accent}>Más ambientes conectados.</span>
+            </h2>
+            <p className={styles.intro}>Los equipos Power Mesh trabajan en conjunto para extender la cobertura Wi-Fi a diferentes sectores y plantas de tu vivienda.</p>
+            <ul className={styles.benefits} aria-label="Beneficios de la tecnología Mesh">
+              <li><House aria-hidden="true" size={28} strokeWidth={1.75} /><h3>Mayor cobertura</h3><p>Llegá a los ambientes más alejados.</p></li>
+              <li><Network aria-hidden="true" size={28} strokeWidth={1.75} /><h3>Una red integrada</h3><p>Equipos que trabajan en conjunto.</p></li>
+              <li><Wifi aria-hidden="true" size={28} strokeWidth={1.75} /><h3>Conexión más estable</h3><p>Ideal para viviendas amplias y de varias plantas.</p></li>
+            </ul>
+            {(item.excerpt || paragraphs.length > 0) && (
+              <div className={styles.editorial}>
+                <h3>{item.title}</h3>
+                {item.excerpt && <p className={styles.editorialExcerpt}>{item.excerpt}</p>}
+                <div className={styles.editorialBody}>
+                  {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
+              </div>
+            )}
           </div>
         </section>
         <MeshPricingSection />

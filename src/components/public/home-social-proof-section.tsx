@@ -44,7 +44,7 @@ export function HomeSocialProofSection() {
     >
       <div className="public-container">
         <div className="max-w-3xl">
-          <p className="text-xs font-black tracking-[0.2em] text-home-accent-strong uppercase sm:text-sm">
+          <p className="public-eyebrow text-xs font-black tracking-[0.2em] uppercase sm:text-sm">
             Nos elige la región
           </p>
           <h2

@@ -1,0 +1,105 @@
+.catalog {
+  color: var(--color-brand-navy);
+}
+.eyebrow,
+.category {
+  color: var(--color-home-accent-strong);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.heading {
+  margin-top: .75rem;
+  scroll-margin-top: 6rem;
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.accent {
+  background-image: var(--gradient-home);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  /* Preserve the brand gradient with sufficient contrast on the light surface. */
+  filter: brightness(.72);
+}
+.grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  scroll-margin-top: 6rem;
+  overflow: hidden;
+  border: 1px solid #d7e4f2;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 4px 16px rgb(30 50 80 / 5%);
+}
+.image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+.image img {
+  object-fit: cover;
+}
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+.body h3 {
+  margin-top: .625rem;
+  font-family: var(--font-sora), sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.description {
+  margin-top: .75rem;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+.link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .5rem;
+  margin-top: auto;
+  border-radius: .25rem;
+  color: var(--color-home-accent-strong);
+  font-weight: 700;
+  text-underline-offset: .25rem;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .body {
+    padding: 1.5rem;
+  }
+}
+@media (forced-colors: active) {
+  .accent {
+    background: none;
+    color: CanvasText;
+    filter: none;
+  }
+}

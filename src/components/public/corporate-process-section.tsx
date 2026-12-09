@@ -1,8 +1,13 @@
+import { ClipboardList, Headset, Network, ScanSearch } from "lucide-react";
+
+import titleStyles from "@/components/public/corporate-ecosystem.module.css";
+import styles from "./corporate-process-section.module.css";
+
 const steps = [
-  { title: "Diagnóstico", description: "Relevamos tu infraestructura actual, necesidades y objetivos." },
-  { title: "Propuesta", description: "Diseñamos una solución a medida con alcance y costos claros." },
-  { title: "Implementación", description: "Ejecutamos la puesta en marcha sin frenar tu operación." },
-  { title: "Soporte y monitoreo", description: "Acompañamiento continuo, con monitoreo y guardia." },
+  { title: "Diagnóstico", description: "Relevamos tu infraestructura actual, necesidades y objetivos.", icon: ScanSearch },
+  { title: "Propuesta", description: "Diseñamos una solución a medida con alcance y costos claros.", icon: ClipboardList },
+  { title: "Implementación", description: "Ejecutamos la puesta en marcha sin frenar tu operación.", icon: Network },
+  { title: "Soporte y monitoreo", description: "Acompañamiento continuo, con monitoreo y guardia.", icon: Headset },
 ] as const;
 
 const commitments = [
@@ -14,43 +19,43 @@ const commitments = [
 
 export function CorporateProcessSection() {
   return (
-    <section
-      aria-labelledby="corporate-process-title"
-      className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20 lg:py-24"
-    >
+    <section aria-labelledby="corporate-process-title" className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
       <div className="public-container">
-        <div className="max-w-3xl">
+        <div className="max-w-3xl lg:max-w-none">
           <p className="text-xs font-black tracking-[0.2em] text-corporate-accent-strong uppercase sm:text-sm">Cómo trabajamos</p>
-          <h2
-            className="font-display mt-4 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-brand-navy text-balance sm:text-4xl lg:text-5xl"
-            id="corporate-process-title"
-          >
-            De la consulta a la operación
+          <h2 className="font-display mt-4 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-brand-navy text-balance sm:text-4xl lg:text-5xl" id="corporate-process-title">
+            De la consulta a la <span className={titleStyles.titleAccent}>operación</span>
           </h2>
         </div>
 
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5">
-          {steps.map((step, index) => (
-            <li className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" key={step.title}>
-              <span className="font-display flex size-11 items-center justify-center rounded-xl bg-corporate-accent text-lg font-bold text-white" aria-hidden="true">
-                {index + 1}
-              </span>
-              <h3 className="font-display mt-5 text-xl font-bold tracking-[-0.02em] text-brand-navy lg:min-h-14 xl:min-h-0">{step.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">{step.description}</p>
+        <ol className={styles.timeline} role="list">
+          {steps.map(({ title, description, icon: Icon }, index) => (
+            <li className={styles.step} key={title}>
+              {index < steps.length - 1 && (
+                <span aria-hidden="true" className={styles.connector}>
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                    <path className={styles.vertical} d="M50 0 V100" pathLength={1} />
+                    <path className={styles.horizontal} d="M0 50 H100" pathLength={1} />
+                    <path className={styles.vertical + " " + styles.pulse} d="M50 0 V100" pathLength={1} style={{ animationDelay: index * 2 + "s" }} />
+                    <path className={styles.horizontal + " " + styles.pulse} d="M0 50 H100" pathLength={1} style={{ animationDelay: index * 2 + "s" }} />
+                  </svg>
+                </span>
+              )}
+              <span aria-hidden="true" className={"font-display " + styles.node}>{String(index + 1).padStart(2, "0")}</span>
+              <h3 className={"font-display " + styles.stepTitle}>
+                <Icon aria-hidden="true" className={styles.stepIcon} size={20} strokeWidth={1.75} />
+                <span>{title}</span>
+              </h3>
+              <p className={styles.description}>{description}</p>
             </li>
           ))}
         </ol>
 
-        <dl className="mt-8 grid overflow-hidden rounded-2xl bg-brand-navy-deep text-white sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
-          {commitments.map((commitment) => (
-            <div
-              className="border-white/10 px-5 py-5 not-last:border-b sm:px-6 sm:odd:border-r sm:nth-[2]:border-r-0 sm:nth-[3]:border-b-0 lg:not-last:border-r lg:not-last:border-b-0"
-              key={commitment.value}
-            >
-              <dt className="font-display text-2xl font-bold tracking-[-0.04em] text-corporate-accent-soft sm:text-3xl">
-                {commitment.value}
-              </dt>
-              <dd className="mt-2 text-sm leading-6 text-[#b8c9d9]">{commitment.label}</dd>
+        <dl className={styles.commitments}>
+          {commitments.map(({ value, label }) => (
+            <div className={styles.commitment} key={value}>
+              <dt className="font-display text-xl font-bold tracking-[-0.04em] sm:text-2xl">{value}</dt>
+              <dd>{label}</dd>
             </div>
           ))}
         </dl>

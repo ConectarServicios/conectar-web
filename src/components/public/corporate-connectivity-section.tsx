@@ -1,20 +1,8 @@
 import { CorporateServiceExplorer } from "@/components/public/corporate-service-explorer";
 import titleStyles from "@/components/public/corporate-ecosystem.module.css";
-import { getCorporateServicesByGroup } from "@/data/services/queries";
+import { getCorporateExplorerServicesByGroup } from "@/data/services/queries";
 
-const services = getCorporateServicesByGroup("conectividad");
-
-const serviceImages: Record<string, string> = {
-  "internet-corporativo": "internet-corporativo.webp",
-  "internet-simetrico": "internet-simetrico.webp",
-  "telefonia-ip": "telefonia-ip.webp",
-  "interconexion-sucursales": "interconexion-sucursales.webp",
-  "enlaces-punto-a-punto": "enlaces-punto-a-punto.webp",
-  "redes-cableado-estructurado": "cableado-estructurado.webp",
-  "wifi-empresarial": "wifi-empresarial.webp",
-  "redes-opticas-ftth": "redes-opticas.webp",
-  "medicion-certificacion": "medicion-certificacion.webp",
-};
+const services = getCorporateExplorerServicesByGroup("conectividad");
 
 export function CorporateConnectivitySection() {
   return (
@@ -40,10 +28,7 @@ export function CorporateConnectivitySection() {
           id="corporate-connectivity"
           imageSizes="(min-width: 1280px) 530px, (min-width: 1024px) 45vw, 100vw"
           label="Servicios de conectividad"
-          services={services.map(({ slug, title, shortDescription, icon }) => ({
-            slug, title, shortDescription, icon,
-            image: "/images/corporativo/conectividad/" + serviceImages[slug],
-          }))}
+          services={services}
         />
       </div>
     </section>

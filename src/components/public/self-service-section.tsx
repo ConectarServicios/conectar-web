@@ -31,7 +31,7 @@ export function SelfServiceSection({ href }: SelfServiceSectionProps) {
     >
       <div className="public-container">
         <div className="max-w-3xl">
-          <p className="text-xs font-black tracking-[0.2em] text-[#315C88] uppercase sm:text-sm">
+          <p className="public-eyebrow text-xs font-black tracking-[0.2em] uppercase sm:text-sm">
             Autogestión
           </p>
           <h2

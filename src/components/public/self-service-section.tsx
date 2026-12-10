@@ -1,4 +1,5 @@
 import { CreditCard, FileText, RefreshCw } from "lucide-react";
+import homeStyles from "./conectar-play-home-section.module.css";
 
 type SelfServiceSectionProps = Readonly<{
   href: string;
@@ -35,16 +36,14 @@ export function SelfServiceSection({ href }: SelfServiceSectionProps) {
             Autogestión
           </p>
           <h2
-            className="font-display mt-3 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-[#071C31] text-balance sm:text-4xl lg:text-4xl"
+            className="public-heading mt-3"
             id="self-service-title"
           >
-            Gestioná tu servicio cuando quieras
+            <span className="block text-brand-navy-deep">Tu cuenta.</span>
+            <span className={`block ${homeStyles.accent}`}>A tu alcance, siempre.</span>
           </h2>
           <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg sm:leading-7">
-            Desde Autogestión podés administrar tu cuenta de Conectar de
-            forma simple y online. Consultá tus facturas, realizá pagos con
-            los medios disponibles y adherite al débito automático, las 24
-            horas y desde donde estés.
+            Consultá tus facturas, realizá pagos y administrá tu servicio online, las 24 horas y desde donde estés.
           </p>
           <a
             className="home-gradient mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl px-6 py-3 text-center font-extrabold text-brand-navy-deep transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315C88] motion-reduce:transform-none sm:w-fit"
@@ -60,18 +59,18 @@ export function SelfServiceSection({ href }: SelfServiceSectionProps) {
           className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-3"
         >
           {benefits.map(({ title, description, icon: Icon }) => (
-            <li className="flex min-w-0 items-start gap-3 rounded-2xl border border-[#D7E4F2] bg-white p-4 shadow-sm sm:p-5" key={title}>
+            <li className="flex min-w-0 flex-col items-start gap-5 rounded-2xl border border-[#D7E4F2] bg-white p-6 shadow-sm sm:p-7" key={title}>
               <span
                 aria-hidden="true"
-                className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#EAF2FA] text-[#315C88]"
+                className="grid size-14 shrink-0 place-items-center rounded-2xl bg-home-surface text-home-accent-strong"
               >
-                <Icon className="size-6" strokeWidth={1.75} />
+                <Icon className="size-7" strokeWidth={1.75} />
               </span>
               <div>
-                <h3 className="text-base font-bold text-[#071C31] sm:text-lg">
+                <h3 className="text-lg font-bold text-[#071C31] sm:text-xl">
                   {title}
                 </h3>
-                <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base">
+                <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
                   {description}
                 </p>
               </div>

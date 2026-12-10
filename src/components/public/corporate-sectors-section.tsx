@@ -28,16 +28,28 @@ const sectors = [
 
 const technologies = [
   {
+    name: "Cisco",
+    logoSrc: "/brand/technology/cisco.svg",
+  },
+  {
+    name: "Datacom",
+    logoSrc: "/brand/technology/datacom.png",
+  },
+  {
+    name: "Huawei",
+    logoSrc: "/brand/technology/huawei.svg",
+  },
+  {
+    name: "ZTE",
+    logoSrc: "/brand/technology/zte.svg",
+  },
+  {
     name: "Linux",
     logoSrc: "/brand/technology/linux.svg",
   },
   {
     name: "Windows Server",
     logoSrc: "/brand/technology/windows-server.svg",
-  },
-  {
-    name: "Cisco",
-    logoSrc: "/brand/technology/cisco.svg",
   },
   {
     name: "VMware",
@@ -51,22 +63,6 @@ const technologies = [
     name: "Hikvision",
     logoSrc: "/brand/technology/hikvision.svg",
   },
-{
-  name: "Datacom",
-  logoSrc: "/brand/technology/datacom.png",
-},
-  {
-    name: "ZTE",
-    logoSrc: "/brand/technology/zte.svg",
-  },
-  {
-    name: "Huawei",
-    logoSrc: "/brand/technology/huawei.svg",
-  },
-  {
-  name: "Zhone",
-  logoSrc: "/brand/technology/zhone.svg",
-},
 ] as const;
 
 export function CorporateSectorsSection() {
@@ -96,12 +92,12 @@ export function CorporateSectorsSection() {
 
       <section aria-labelledby="corporate-technology-title" className="bg-[var(--corporate-white)] py-16 sm:py-20">
         <div className="public-container">
-          <div className="mx-auto max-w-3xl text-center lg:max-w-none">
+          <div className="text-left">
             <p className="text-xs font-black tracking-[0.2em] text-corporate-accent-strong uppercase sm:text-sm">Tecnología</p>
             <h2 className="font-display mt-4 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-brand-navy text-balance sm:text-4xl lg:text-5xl" id="corporate-technology-title">
               Tecnología con la que <span className={titleStyles.titleAccent}>trabajamos</span>.
             </h2>
-            <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-600">
+            <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600">
               Integramos conectividad, infraestructura y seguridad utilizando tecnologías probadas y administradas por nuestro equipo.
             </p>
           </div>

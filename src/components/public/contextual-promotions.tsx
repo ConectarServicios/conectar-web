@@ -57,12 +57,12 @@ function WideContextualPromotion({ item, imageUrl }: Readonly<{ item: Promotion;
 
 export async function ContextualPromotions({ placement, exclude = [], result: pendingResult }: Readonly<{ placement: PromotionPlacement; exclude?: string[] | Promise<string[]>; result?: ReturnType<typeof getPublicPromotions> }>) {
   const [result, excluded] = await Promise.all([pendingResult ?? getPublicPromotions(placement), exclude]);
-  if (result.unavailable) return <section className="bg-brand-navy py-10 text-white"><div className="public-container"><p className="rounded-2xl border border-white/15 p-5 text-center" role="status">Las promociones no están disponibles temporalmente.</p></div></section>;
+  if (result.unavailable) return <section data-home-surface="dark" className="bg-brand-navy py-10 text-white"><div className="public-container"><p className="rounded-2xl border border-white/15 p-5 text-center" role="status">Las promociones no están disponibles temporalmente.</p></div></section>;
   const items = result.data.filter((item) => !excluded.includes(item.id)).slice(0, 2);
   if (!items.length) return null;
   const supabase = await createPublicClient();
   return (
-    <section className="bg-brand-navy py-16 text-white">
+    <section data-home-surface="dark" className="bg-brand-navy py-16 text-white">
       <div className="public-container">
         <p className="text-xs font-black uppercase tracking-[.2em] text-orange-400">Beneficios exclusivos</p>
         <h2 className="mt-3 text-3xl font-black">Promociones para aprovechar</h2>

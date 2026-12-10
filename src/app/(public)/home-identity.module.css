@@ -1,6 +1,17 @@
 .home {
   --home-secondary: #315c88;
 
+  /* Count rendered light sections only: optional content and Suspense markers
+     must not interrupt the alternation or recolor the Hero/dark promotions. */
+  & > section:not([id="inicio"]):not([data-home-surface="dark"]) {
+    background: white;
+  }
+
+  & > :nth-child(even of section:not([id="inicio"]):not([data-home-surface="dark"])) {
+    background: #eaf2fa;
+  }
+
+
   & [data-home-action="commercial"] {
     border-color: transparent;
     background-image: var(--gradient-home);

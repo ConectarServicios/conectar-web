@@ -1,8 +1,11 @@
+import { Headset, MapPin, Star, UsersRound } from "lucide-react";
+import homeStyles from "./conectar-play-home-section.module.css";
+
 const metrics = [
-  { value: "+3.500", label: "Clientes conectados" },
-  { value: "Local", label: "Atención en Sunchales" },
-  { value: "24/7", label: "Guardia de soporte" },
-  { value: "4.8/5", label: "Satisfacción de clientes" },
+  { value: "+3.500", label: "Clientes conectados", icon: UsersRound },
+  { value: "Local", label: "Atención en Sunchales", icon: MapPin },
+  { value: "24/7", label: "Guardia de soporte", icon: Headset },
+  { value: "4.8/5", label: "Satisfacción de clientes", icon: Star },
 ] as const;
 
 const testimonials = [
@@ -29,18 +32,11 @@ const testimonials = [
   },
 ] as const;
 
-const metricBorders = [
-  "",
-  "border-l border-[#D7E4F2]",
-  "border-t border-[#D7E4F2] lg:border-t-0 lg:border-l",
-  "border-t border-l border-[#D7E4F2] lg:border-t-0",
-] as const;
-
 export function HomeSocialProofSection() {
   return (
     <section
       aria-labelledby="home-social-proof-title"
-      className="bg-[#EAF2FA] py-16 sm:py-20 lg:py-24"
+      className="bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="public-container">
         <div className="max-w-3xl">
@@ -48,47 +44,45 @@ export function HomeSocialProofSection() {
             Nos elige la región
           </p>
           <h2
-            className="font-display mt-4 text-3xl leading-[1.12] font-bold tracking-[-0.035em] text-[#071C31] text-balance sm:text-4xl lg:text-5xl"
+            className="public-heading mt-3"
             id="home-social-proof-title"
           >
-            Miles de hogares ya están conectados
+            <span className="block text-brand-navy-deep">Conectamos hogares.</span>
+            <span className={`block ${homeStyles.accent}`}>Estamos cerca tuyo.</span>
           </h2>
+          <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">Tecnología, atención cercana y el compromiso de acompañarte todos los días.</p>
         </div>
 
-        <dl className="mt-9 grid grid-cols-2 overflow-hidden rounded-2xl border border-[#D7E4F2] bg-white shadow-sm shadow-slate-950/5 sm:mt-10 lg:grid-cols-4">
-          {metrics.map((metric, index) => (
-            <div
-              className={`flex min-h-32 flex-col items-center justify-center px-3 py-6 text-center sm:min-h-36 sm:px-6 ${metricBorders[index]}`}
-              key={metric.label}
-            >
-              <dt className="order-2 mt-2 text-xs leading-5 font-semibold text-slate-600 sm:text-sm">
-                {metric.label}
-              </dt>
-              <dd className="font-display order-1 text-2xl font-bold tracking-[-0.03em] text-[#071C31] sm:text-3xl">
-                {metric.value}
+        <dl className="mt-9 grid grid-cols-2 gap-y-8 sm:mt-10 lg:grid-cols-4 lg:divide-x lg:divide-[#D7E4F2]">
+          {metrics.map(({ value, label, icon: Icon }) => (
+            <div className="flex min-w-0 flex-col items-center px-3 text-center sm:px-6" key={label}>
+              <dt className="order-2 mt-3 text-xs leading-5 font-semibold text-slate-600 sm:text-sm">{label}</dt>
+              <dd className="order-1 flex flex-col items-center gap-4">
+                <span className="grid size-12 place-items-center rounded-2xl bg-home-surface text-home-accent-strong" aria-hidden="true">
+                  <Icon className="size-6" strokeWidth={1.75} />
+                </span>
+                <span className="font-display text-3xl font-bold tracking-[-0.03em] text-[#071C31] sm:text-4xl lg:text-5xl">{value}</span>
               </dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-10 grid auto-rows-fr gap-4 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-5">
           {testimonials.map((testimonial) => (
             <figure
-              className="flex h-full flex-col rounded-2xl border border-[#D7E4F2] bg-white p-6 shadow-sm shadow-slate-950/5 sm:p-7 md:last:col-span-2 lg:last:col-span-1"
+              className="flex h-full flex-col rounded-2xl border border-[#D7E4F2] bg-[#F7F9FC] p-6 shadow-sm shadow-slate-950/5 sm:p-7 md:last:col-span-2 lg:last:col-span-1"
               key={testimonial.name}
             >
               <div
                 aria-label="5 de 5 estrellas"
-                className="flex gap-1 text-home-accent"
+                className="flex gap-1 text-home-accent-strong"
                 role="img"
               >
                 {Array.from({ length: 5 }, (_, index) => (
-                  <span aria-hidden="true" key={index}>
-                    ★
-                  </span>
+                  <Star aria-hidden="true" className="size-4 fill-current" key={index} strokeWidth={1.5} />
                 ))}
               </div>
-              <blockquote className="mt-4 flex-1 text-sm leading-7 text-slate-700 sm:text-base">
+              <blockquote className="mt-5 flex-1 text-base leading-7 text-slate-700">
                 <p>“{testimonial.quote}”</p>
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-[#D7E4F2] pt-5">

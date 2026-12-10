@@ -1,6 +1,8 @@
 /* Page-local colors; existing layout and responsive measurements stay unchanged. */
 .identity {
   composes: palette from "../../../components/public/corporate-palette.module.css";
+  /* Cyan/deep variant with AA contrast on both existing light surfaces. */
+  --corporate-eyebrow: color-mix(in srgb, var(--corporate-cyan) 45%, var(--corporate-deep));
 }
 
 .identity [data-corporate-part="hero"] {
@@ -302,4 +304,28 @@
 }
 @media (forced-colors: active) {
   .identity [data-corporate-part="title-highlight"] { background: none; color: CanvasText; }
+}
+
+/* Page-only surface rhythm; Hero/benefits and the dark Contact section retain
+   their own identity. Count sections only, not the benefits aside or scripts. */
+.identity > section:not([data-corporate-part="hero"]):not([data-contact-variant="corporativo"]) {
+  background: white;
+}
+
+.identity > :nth-child(even of section:not([data-corporate-part="hero"]):not([data-contact-variant="corporativo"])) {
+  background: var(--corporate-ice);
+}
+
+/* Only the section-heading eyebrow; never card icons or highlighted titles. */
+.identity > section > :global(.public-container) > div > p:has(+ h2) {
+  color: var(--corporate-eyebrow);
+}
+
+.identity > [data-contact-variant="corporativo"] > :global(.public-container) > div > p:has(+ h2) {
+  color: var(--corporate-sky);
+}
+
+/* A one-pixel separator without changing Contact or footer dimensions. */
+.identity [data-contact-variant="corporativo"] {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--corporate-sky) 18%, transparent);
 }

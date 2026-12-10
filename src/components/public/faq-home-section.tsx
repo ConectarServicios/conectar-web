@@ -1,4 +1,5 @@
 import Link from "next/link";
+import homeStyles from "./conectar-play-home-section.module.css";
 import { FaqAccordion } from "@/components/public/faq-accordion";
 import type { FaqItem } from "@/types/faqs";
 
@@ -11,7 +12,10 @@ export function FaqHomeSection({ items }: Readonly<{ items: FaqItem[] }>) {
           <p className="public-eyebrow text-xs font-black uppercase tracking-[0.2em] sm:text-sm">
             Preguntas frecuentes
           </p>
-          <h2 className="public-heading mt-3 text-[#071C31]">¿Tenés alguna duda?</h2>
+          <h2 className="public-heading mt-3 text-[#071C31] lg:text-3xl xl:text-4xl">
+            <span className="block">¿Tenés dudas?</span>
+            <span className={`block ${homeStyles.accent}`}>Estamos para ayudarte.</span>
+          </h2>
           <p className="mt-4 max-w-lg text-lg leading-8 text-slate-600">
             Encontrá respuestas rápidas a las consultas más habituales sobre
             nuestros servicios.

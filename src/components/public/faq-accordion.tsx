@@ -44,7 +44,7 @@ export function FaqAccordion({
                 <span>{item.question}</span>
                 <span
                   aria-hidden
-                  className={`shrink-0 text-2xl font-normal leading-6 ${isHome ? "text-[#315C88]" : "text-orange-600"}`}
+                  className={`shrink-0 text-2xl font-normal leading-6 ${isHome ? "grid size-8 place-items-center rounded-lg bg-home-surface text-home-accent-strong" : "text-orange-600"}`}
                 >
                   {open ? "−" : "+"}
                 </span>
